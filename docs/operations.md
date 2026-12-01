@@ -134,6 +134,44 @@ class MyInterpolation(InfillingMethod):
         return tf
 ```
 
+`fill_night_time` fills missing values with a constant when the sun is down, for variables that cannot be above zero at
+night, e.g. radiation, PPFD and NDVI. The constant is the `value` parameter, 0 if not given. Measured values and missing
+values in daylight are not changed. The site's latitude and longitude come from `site_attribute: ["LAT", "LON"]`. Night
+is worked out by `hydrometlib.meteorology.is_daylight`, which matches R's `openair::cutData(type = "daylight")` used by
+the legacy Auchencorth pipeline (the sun's centre more than 0.833 degrees below the horizon). Times are taken as UTC.
+The method works out the night timestamps and `time-stream` does the filling, so the config's date range and maximum gap
+size apply as for the other infill methods.
+
+Example processing configuration and plan for `fill_night_time`, for a radiation variable at Auchencorth (the latitude and
+longitude are looked up from the site metadata):
+
+```json
+{
+  "id": "ncuk-uk-amo-rg_4_1_0-swi_30min-fill_night_time",
+  "type": "infill",
+  "method": "fill_night_time",
+  "site": "UK-AMO",
+  "parameters": [
+    {"param": "site_attribute", "value": ["LAT", "LON"]},
+    {"param": "value", "value": 0}
+  ]
+}
+```
+
+```json
+{
+  "id": "ncuk-uk-amo-rg_4_1_0-swi_30min-plan",
+  "output": "ncuk-uk-amo-rg_4_1_0-swi_30min_processed",
+  "steps": [
+    "ncuk-uk-amo-rg_4_1_0-swi_30min-load_raw",
+    "ncuk-uk-amo-rg_4_1_0-swi_30min-range",
+    "ncuk-uk-amo-rg_4_1_0-swi_30min-fill_night_time"
+  ],
+  "site": "UK-AMO",
+  "input": "ncuk-uk-amo-rg_4_1_0-swi_30min_raw"
+}
+```
+
 ## Aggregation
 
 Aggregation resamples data into new temporal resolutions (e.g., 30-minute to daily) by combining multiple values

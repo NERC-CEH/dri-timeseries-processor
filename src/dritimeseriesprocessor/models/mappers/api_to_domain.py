@@ -318,7 +318,7 @@ def extract_arguments(argument_items: list[ArgumentItem], site_metadata: SiteMet
             # Literal value
             if has_value.value is not None:
                 # Resolve any special case where we need to extract parameter from the site metadata
-                # Annotations may have more than one value, site_attributes and other parameters have at most one.
+                # Annotations and site_attributes may have more than one value, other parameters have at most one.
                 values = has_value.value
                 if not isinstance(values, list):
                     values = [values]
@@ -329,14 +329,13 @@ def extract_arguments(argument_items: list[ArgumentItem], site_metadata: SiteMet
                         param_name = param.lower()
                         if site_metadata is not None:
                             collected_args[param_name].append((site_metadata.annotations or {}).get(param_name))
+                elif param_name == "site_attribute":
+                    for key in values:
+                        if not isinstance(key, str):
+                            raise ValueError(f"Expected string site_attribute key, got {type(key).__name__}: {key}")
+                        collected_args[key.lower()].append(getattr(site_metadata, key.lower()))
                 else:
-                    value = values[0]
-                    if param_name == "site_attribute":
-                        if not isinstance(value, str):
-                            raise ValueError(f"Expected string site_attribute key, got {type(value).__name__}: {value}")
-                        param_name = value.lower()
-                        value = getattr(site_metadata, param_name)
-                    collected_args[param_name].append(value)
+                    collected_args[param_name].append(values[0])
 
             # Reference value (dependent dataset)
             if has_value.value_reference is not None:

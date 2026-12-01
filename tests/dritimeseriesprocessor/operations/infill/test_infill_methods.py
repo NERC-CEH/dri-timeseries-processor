@@ -1,11 +1,17 @@
 from datetime import datetime
+from unittest.mock import MagicMock
 
 import polars as pl
 import pytest
 from polars.testing import assert_frame_equal
 
 from dritimeseriesprocessor.models.domain_models.processing_config import DataProcessingMethodConfig
-from dritimeseriesprocessor.operations.infill.infill_methods import AltData, AltDataDynamic, Linear
+from dritimeseriesprocessor.operations.infill.infill_methods import (
+    AltData,
+    AltDataDynamic,
+    FillNightTime,
+    Linear,
+)
 from utils.data_creation import create_timeframe
 
 
@@ -159,3 +165,44 @@ class TestAltDataDynamic:
 
         with pytest.raises(KeyError):
             AltDataDynamic().run(tf, config)
+
+
+class TestFillNightTime:
+    # Auchencorth on 1 January 2025: R's openair says it is daylight from 09:00 to 15:00 (UTC) and night otherwise
+    SITE = {"lat": 55.792, "lon": -3.243}
+    NIGHT = [datetime(2025, 1, 1, h) for h in [*range(0, 9), *range(16, 24)]]
+
+    def _tf(self) -> MagicMock:
+        """A stand-in time frame holding a day of hourly data, to check what is passed to its infill."""
+        real = create_timeframe([None] * 24)
+        tf = MagicMock()
+        tf.df, tf.time_name, tf.metadata = real.df, real.time_name, real.metadata
+        return tf
+
+    def test_infills_night_timestamps_with_constant(self) -> None:
+        """Test that time-stream is asked to fill the night timestamps with the value."""
+        tf = self._tf()
+
+        result = FillNightTime().run(tf, create_method_config(value=5.0, **self.SITE))
+
+        tf.infill.assert_called_once_with(
+            "constant",
+            "value",
+            value=5.0,
+            timestamps=self.NIGHT,
+            observation_interval=None,
+            max_gap_size=None,
+        )
+        assert result is tf.infill.return_value
+
+    def test_default_value_and_limits(self) -> None:
+        """Test that the value defaults to 0, and that the date range and maximum gap size are passed on."""
+        tf = self._tf()
+        start, end = datetime(2025, 1, 1, 16), datetime(2025, 1, 1, 20)
+
+        FillNightTime().run(tf, create_method_config(start_date=start, end_date=end, max_gap_size=3, **self.SITE))
+
+        kwargs = tf.infill.call_args.kwargs
+        assert kwargs["value"] == 0
+        assert kwargs["observation_interval"] == (start, end)
+        assert kwargs["max_gap_size"] == 3
