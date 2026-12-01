@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "@id": "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme?_sort=%40id&_limit=500",
+    "publisher": "UK Centre for Ecology & Hydrology",
+    "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "licenseName": "OGL 3",
+    "comment": "",
+    "version": "1.0.0",
+    "hasFormat": [
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme.rdf?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme.ttl?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme.json?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme.csv?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme.geojson?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme.html?_limit=500&_sort=%40id"
+    ]
+  },
+  "items": [
+    {
+      "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme",
+      "title": [
+        "COSMOS Infill Flag Scheme"
+      ],
+      "hasTopConcept": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme/linear_interp",
+          "prefLabel": [
+            "linear_interp"
+          ],
+          "value": 1
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_infill_flag_scheme/alt_data",
+          "prefLabel": [
+            "alt_data"
+          ],
+          "value": 2
+        }
+      ],
+      "flagType": {
+        "@id": "http://fdri.ceh.ac.uk/ref/common/flag_type/infill_flags"
+      }
+    }
+  ]
+}

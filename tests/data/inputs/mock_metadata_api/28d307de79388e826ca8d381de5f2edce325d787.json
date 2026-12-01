@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "@id": "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/data-processing-configuration?appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-ux_30min_raw&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-uy_30min_raw&_sort=%40id&_limit=500",
+    "publisher": "UK Centre for Ecology & Hydrology",
+    "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "licenseName": "OGL 3",
+    "comment": "",
+    "version": "1.0.0",
+    "hasFormat": [
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/data-processing-configuration.geojson?_limit=500&_sort=%40id&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-ux_30min_raw&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-uy_30min_raw",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/data-processing-configuration.json?_limit=500&_sort=%40id&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-ux_30min_raw&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-uy_30min_raw",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/data-processing-configuration.html?_limit=500&_sort=%40id&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-ux_30min_raw&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-uy_30min_raw",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/data-processing-configuration.ttl?_limit=500&_sort=%40id&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-ux_30min_raw&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-uy_30min_raw",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/data-processing-configuration.rdf?_limit=500&_sort=%40id&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-ux_30min_raw&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-uy_30min_raw",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/data-processing-configuration.csv?_limit=500&_sort=%40id&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-ux_30min_raw&appliesToDataset=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fdataset%2Fcosmos-holln-uy_30min_raw"
+    ],
+    "limit": 500
+  },
+  "items": []
+}

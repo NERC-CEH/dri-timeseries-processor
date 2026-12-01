@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "@id": "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/core_flag_scheme?_sort=%40id&_limit=500",
+    "publisher": "UK Centre for Ecology & Hydrology",
+    "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "licenseName": "OGL 3",
+    "comment": "",
+    "version": "1.0.0",
+    "hasFormat": [
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/core_flag_scheme.geojson?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/core_flag_scheme.html?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/core_flag_scheme.ttl?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/core_flag_scheme.json?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/core_flag_scheme.csv?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/core_flag_scheme.rdf?_limit=500&_sort=%40id"
+    ]
+  },
+  "items": [
+    {
+      "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme",
+      "title": [
+        "Core Flag Scheme"
+      ],
+      "hasTopConcept": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme/corrected",
+          "prefLabel": [
+            "corrected"
+          ],
+          "value": 1
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme/missing",
+          "prefLabel": [
+            "missing"
+          ],
+          "value": 4
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme/unsuccessful_correction",
+          "prefLabel": [
+            "unsuccessful_correction"
+          ],
+          "value": 64
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme/unchecked",
+          "prefLabel": [
+            "unchecked"
+          ],
+          "value": 32
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme/removed",
+          "prefLabel": [
+            "removed"
+          ],
+          "value": 8
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme/suspicious",
+          "prefLabel": [
+            "suspicious"
+          ],
+          "value": 16
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme/estimated",
+          "prefLabel": [
+            "estimated"
+          ],
+          "value": 2
+        }
+      ],
+      "flagType": {
+        "@id": "http://fdri.ceh.ac.uk/ref/common/flag_type/core_flags"
+      }
+    }
+  ]
+}
