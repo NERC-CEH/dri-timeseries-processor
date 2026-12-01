@@ -66,8 +66,10 @@ clean-pyc:  ## Remove Python file artifacts
 	find . -name '__pycache__' -exec rm -fr {} +
 
 clean-test:  ## Remove test and coverage artifacts
-	rm -f .coverage .coverage.*
+	find . -name '.coverage' -exec rm -f {} +
+	find . -name '.coverage.*' -exec rm -f {} +
 	rm -fr htmlcov/ .pytest_cache
+	find . -name '.benchmarks' -exec rm -fr {} +
 
 vulture:  ## Detect any dead code in the repository
 	@echo "Minimum confidence [default: 60%]: <leave blank for default>"; \

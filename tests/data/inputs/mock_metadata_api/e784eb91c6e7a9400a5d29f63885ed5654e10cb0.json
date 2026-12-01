@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "@id": "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site?_view=annotated&%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_sort=%40id&_limit=500",
+    "publisher": "UK Centre for Ecology & Hydrology",
+    "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "licenseName": "OGL 3",
+    "comment": "",
+    "version": "1.0.0",
+    "hasFormat": [
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.rdf?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.ttl?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.csv?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.json?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.geojson?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.html?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_limit=500&_sort=%40id&_view=annotated"
+    ],
+    "limit": 50
+  },
+  "items": [
+    {
+      "@id": "http://fdri.ceh.ac.uk/id/site/nmdb-jung",
+      "label": [
+        "Jungfraujoch IGY"
+      ],
+      "lat": 46.55,
+      "long": 7.98,
+      "altitude": 3570.0,
+      "identifier": [
+        "JUNG"
+      ],
+      "utilisedBy": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/programme/nmdb",
+          "label": [
+            "NMDB: The Neutron Monitor Database"
+          ]
+        }
+      ],
+      "operatingPeriod": {
+        "@id": "http://fdri.ceh.ac.uk/id/site/nmdb-jung#operating-period",
+        "startDate": "1958-10-01T00:00:00"
+      }
+    }
+  ]
+}
