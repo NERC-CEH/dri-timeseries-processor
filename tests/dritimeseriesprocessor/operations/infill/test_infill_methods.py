@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any
 from unittest.mock import MagicMock
 
 import polars as pl
@@ -169,7 +170,8 @@ class TestAltDataDynamic:
 
 class TestFillNightTime:
     # Auchencorth on 1 January 2025: R's openair says it is daylight from 09:00 to 15:00 (UTC) and night otherwise
-    SITE = {"lat": 55.792, "lon": -3.243}
+    SITE: dict[str, Any] = {"lat": 55.792, "lon": -3.243}
+    ALL_HOURS = [datetime(2025, 1, 1, h) for h in range(24)]
     NIGHT = [datetime(2025, 1, 1, h) for h in [*range(0, 9), *range(16, 24)]]
 
     def _tf(self) -> MagicMock:
@@ -177,23 +179,37 @@ class TestFillNightTime:
         real = create_timeframe([None] * 24)
         tf = MagicMock()
         tf.df, tf.time_name, tf.metadata = real.df, real.time_name, real.metadata
+        tf.pad.return_value = real
         return tf
 
-    def test_infills_night_timestamps_with_constant(self) -> None:
-        """Test that time-stream is asked to fill the night timestamps with the value."""
+    def test_infills_night_with_fixed_value(self) -> None:
+        """Test that time-stream is asked to fill with the value, using a mask that is True at night."""
         tf = self._tf()
 
         result = FillNightTime().run(tf, create_method_config(value=5.0, **self.SITE))
 
-        tf.infill.assert_called_once_with(
-            "constant",
-            "value",
-            value=5.0,
-            timestamps=self.NIGHT,
-            observation_interval=None,
-            max_gap_size=None,
+        args, kwargs = tf.infill.call_args
+        assert args == ("fixed_value", "value")
+        assert kwargs["value"] == 5.0
+        assert kwargs["observation_interval"] is None
+        assert kwargs["max_gap_size"] is None
+        expected_mask = pl.DataFrame(
+            {"time": self.ALL_HOURS, "is_night": [t in self.NIGHT for t in self.ALL_HOURS]},
         )
+        assert_frame_equal(kwargs["infill_mask"], expected_mask)
         assert result is tf.infill.return_value
+
+    def test_mask_covers_time_steps_missing_from_data(self) -> None:
+        """Test that the mask is built from the padded time frame, so absent night rows are covered."""
+        tf = self._tf()
+        padded = create_timeframe([None] * 24)
+        tf.df = padded.df.filter(pl.col("time") != datetime(2025, 1, 1, 2))
+        tf.pad.return_value = padded
+
+        FillNightTime().run(tf, create_method_config(**self.SITE))
+
+        mask = tf.infill.call_args.kwargs["infill_mask"]
+        assert datetime(2025, 1, 1, 2) in mask["time"].to_list()
 
     def test_default_value_and_limits(self) -> None:
         """Test that the value defaults to 0, and that the date range and maximum gap size are passed on."""
