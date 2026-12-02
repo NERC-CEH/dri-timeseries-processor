@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any
 
 import polars as pl
 import pytest
@@ -163,7 +164,7 @@ class TestAltDataDynamic:
 
 class TestFillNightTime:
     # Auchencorth. On 1 January 2025 the hourly time steps from 09:00 to 15:00 (UTC) are daylight, the rest are night.
-    SITE = {"lat": 55.792, "lon": -3.243}
+    SITE: dict[str, Any] = {"lat": 55.792, "lon": -3.243}
     NIGHT_HOURS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 16, 17, 18, 19, 20, 21, 22, 23]
 
     @staticmethod
