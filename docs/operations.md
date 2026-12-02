@@ -134,11 +134,10 @@ class MyInterpolation(InfillingMethod):
         return tf
 ```
 
-`fill_night_time` fills missing values with a constant (`value`, 0 if not given) when the sun is down, for variables
-such as radiation that cannot be above zero at night. Measured values and missing values in daylight are not changed.
-The site's latitude and longitude come from `site_attribute: ["LAT", "LON"]`, and night is worked out with
-`hydrometlib.meteorology.is_daylight`. The night time steps are passed to `time-stream`'s `fixed_value` infill as an
-infill mask.
+`fill_night_time` fills missing values with a constant (`value`) when the sun is down, for variables such as radiation
+that cannot be above zero at night. Measured values and missing values in daylight are not changed. The site's latitude
+and longitude come from `site_attribute: ["LAT", "LON"]`, and night is worked out with `hydrometlib.solar.is_daylight`.
+The night time steps are passed to `time-stream`'s `fixed_value` infill as an infill mask.
 
 ## Aggregation
 
@@ -182,7 +181,7 @@ Derivation behaviour is defined by metadata, which specifies:
 ### Derivation Methods
 
 The calculations themselves come from [`hydrometlib`](https://NERC-CEH.github.io/hydrometlib/), a separate package of
-hydrometeorological calculations grouped into `meteorology`, `evapotranspiration`, `cosmos` and `flux`. Each function
+hydrometeorological calculations grouped into `meteorology`, `evapotranspiration`, `cosmos` and `solar`. Each function
 takes Polars expressions and plain numbers, and returns a Polars expression.
 
 All derivation methods are registered in `operations/derivation/derivation_methods.py`. Each one maps the input

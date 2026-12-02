@@ -1,19 +1,12 @@
 from datetime import datetime
-from typing import Any
-from unittest.mock import MagicMock
 
 import polars as pl
 import pytest
 from polars.testing import assert_frame_equal
 
 from dritimeseriesprocessor.models.domain_models.processing_config import DataProcessingMethodConfig
-from dritimeseriesprocessor.operations.infill.infill_methods import (
-    AltData,
-    AltDataDynamic,
-    FillNightTime,
-    Linear,
-)
-from utils.data_creation import create_timeframe
+from dritimeseriesprocessor.operations.infill.infill_methods import AltData, AltDataDynamic, FillNightTime, Linear
+from utils.data_creation import create_timeframe, dataframe_to_timeframe
 
 
 def create_method_config(
@@ -169,56 +162,87 @@ class TestAltDataDynamic:
 
 
 class TestFillNightTime:
-    # Auchencorth on 1 January 2025: R's openair says it is daylight from 09:00 to 15:00 (UTC) and night otherwise
-    SITE: dict[str, Any] = {"lat": 55.792, "lon": -3.243}
-    ALL_HOURS = [datetime(2025, 1, 1, h) for h in range(24)]
-    NIGHT = [datetime(2025, 1, 1, h) for h in [*range(0, 9), *range(16, 24)]]
+    # Auchencorth. On 1 January 2025 the hourly time steps from 09:00 to 15:00 (UTC) are daylight, the rest are night.
+    SITE = {"lat": 55.792, "lon": -3.243}
+    NIGHT_HOURS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 16, 17, 18, 19, 20, 21, 22, 23]
 
-    def _tf(self) -> MagicMock:
-        """A stand-in time frame holding a day of hourly data, to check what is passed to its infill."""
-        real = create_timeframe([None] * 24)
-        tf = MagicMock()
-        tf.df, tf.time_name, tf.metadata = real.df, real.time_name, real.metadata
-        tf.pad.return_value = real
-        return tf
+    @staticmethod
+    def expected_df(values: list[float | None]) -> pl.DataFrame:
+        """Create the expected result for a day of hourly values."""
+        return pl.DataFrame({"time": [datetime(2025, 1, 1, hour) for hour in range(24)], "value": values})
 
-    def test_infills_night_with_fixed_value(self) -> None:
-        """Test that time-stream is asked to fill with the value, using a mask that is True at night."""
-        tf = self._tf()
+    def test_fills_missing_values_at_night_only(self) -> None:
+        """Tests that missing values are filled with 0 at night and left missing in daylight."""
+        values: list[float | None] = [None] * 24
+        values[12] = 123.0
+        tf = create_timeframe(values)
+
+        result = FillNightTime().run(tf, create_method_config(value=0, **self.SITE))
+
+        expected = [0.0 if hour in self.NIGHT_HOURS else None for hour in range(24)]
+        expected[12] = 123.0  # check the original value unchanged
+        assert_frame_equal(result.df, self.expected_df(expected))
+
+    def test_measured_values_are_not_changed(self) -> None:
+        """Tests that measured values are kept, both at night and in daylight."""
+        values: list[float | None] = [float(hour + 1) for hour in range(24)]
+        tf = create_timeframe(values)
+
+        result = FillNightTime().run(tf, create_method_config(value=0, **self.SITE))
+
+        assert_frame_equal(result.df, self.expected_df(values))
+
+    def test_fills_with_given_value(self) -> None:
+        """Tests that missing values at night are filled with the value in the config, keeping measured values."""
+        values: list[float | None] = [1.0] * 24
+        values[2] = None
+        values[12] = None
+        tf = create_timeframe(values)
 
         result = FillNightTime().run(tf, create_method_config(value=5.0, **self.SITE))
 
-        args, kwargs = tf.infill.call_args
-        assert args == ("fixed_value", "value")
-        assert kwargs["value"] == 5.0
-        assert kwargs["observation_interval"] is None
-        assert kwargs["max_gap_size"] is None
-        expected_mask = pl.DataFrame(
-            {"time": self.ALL_HOURS, "is_night": [t in self.NIGHT for t in self.ALL_HOURS]},
+        expected = values.copy()
+        expected[2] = 5.0
+        assert_frame_equal(result.df, self.expected_df(expected))
+
+    def test_fill_with_date_filter(self) -> None:
+        """Tests that only the missing values at night within the date range are filled."""
+        values: list[float | None] = [None] * 24
+        values[12] = 1.0
+        tf = create_timeframe(values)
+        config = create_method_config(
+            start_date=datetime(2025, 1, 1, 14), end_date=datetime(2025, 1, 1, 18), value=0, **self.SITE
         )
-        assert_frame_equal(kwargs["infill_mask"], expected_mask)
-        assert result is tf.infill.return_value
 
-    def test_mask_covers_time_steps_missing_from_data(self) -> None:
-        """Test that the mask is built from the padded time frame, so absent night rows are covered."""
-        tf = self._tf()
-        padded = create_timeframe([None] * 24)
-        tf.df = padded.df.filter(pl.col("time") != datetime(2025, 1, 1, 2))
-        tf.pad.return_value = padded
+        result = FillNightTime().run(tf, config)
 
-        FillNightTime().run(tf, create_method_config(**self.SITE))
+        expected = [0.0 if hour in (16, 17, 18) else None for hour in range(24)]
+        expected[12] = 1.0
+        assert_frame_equal(result.df, self.expected_df(expected))
 
-        mask = tf.infill.call_args.kwargs["infill_mask"]
-        assert datetime(2025, 1, 1, 2) in mask["time"].to_list()
+    def test_fills_night_rows_missing_from_data(self) -> None:
+        """Tests that a time step with no row in the data is added, and filled if it is at night."""
+        values: list[float | None] = [1.0] * 24
+        full_df = self.expected_df(values)
+        missing_times = [datetime(2025, 1, 1, 2), datetime(2025, 1, 1, 12)]
+        tf = dataframe_to_timeframe(
+            full_df.filter(~pl.col("time").is_in(missing_times)),
+            resolution="PT1H",
+            metadata={"column_name": "value"},
+        )
 
-    def test_default_value_and_limits(self) -> None:
-        """Test that the value defaults to 0, and that the date range and maximum gap size are passed on."""
-        tf = self._tf()
-        start, end = datetime(2025, 1, 1, 16), datetime(2025, 1, 1, 20)
+        result = FillNightTime().run(tf, create_method_config(value=0, **self.SITE))
 
-        FillNightTime().run(tf, create_method_config(start_date=start, end_date=end, max_gap_size=3, **self.SITE))
+        expected = values.copy()
+        expected[2] = 0.0
+        expected[12] = None
+        assert_frame_equal(result.df, self.expected_df(expected))
 
-        kwargs = tf.infill.call_args.kwargs
-        assert kwargs["value"] == 0
-        assert kwargs["observation_interval"] == (start, end)
-        assert kwargs["max_gap_size"] == 3
+    @pytest.mark.parametrize("missing_param", ["lat", "lon", "value"])
+    def test_missing_param_raises(self, missing_param: str) -> None:
+        """Tests that a KeyError is raised when the latitude, longitude or fill value is not given in the config."""
+        params = {"value": 0, **self.SITE}
+        del params[missing_param]
+
+        with pytest.raises(KeyError, match=missing_param):
+            FillNightTime().run(create_timeframe([None] * 24), create_method_config(**params))

@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 
 [[package]]
@@ -562,7 +562,7 @@ requires-dist = [
     { name = "dri-utils", git = "https://github.com/NERC-CEH/dri-utils.git" },
     { name = "duckdb", specifier = ">=1.5.4" },
     { name = "httpx" },
-    { name = "hydrometlib" },
+    { name = "hydrometlib", specifier = ">=2.0.0" },
     { name = "isodate" },
     { name = "isoperiod" },
     { name = "polars", specifier = ">=1.42.1" },
@@ -570,7 +570,7 @@ requires-dist = [
     { name = "pyarrow", specifier = ">=25.0.0" },
     { name = "pydantic", specifier = ">=2.8.2" },
     { name = "tenacity" },
-    { name = "ukceh-time-stream", specifier = ">=4.0.0" },
+    { name = "ukceh-time-stream", specifier = ">=4.1.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -737,14 +737,14 @@ wheels = [
 
 [[package]]
 name = "hydrometlib"
-version = "1.1.1"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "polars" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e0/d7/3a7dec4716bf719b0a0d04966c91d519aa02b0a2e83a2701cb3992cc793a/hydrometlib-1.1.1.tar.gz", hash = "sha256:db6322d3a483391fad7f4e120f86120a461dbab23baee7b1b955278bca2e547e", size = 679969, upload-time = "2026-10-19T09:14:15.354Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bb/21/33058e1a9000099c42ea5a568343be66e4c04ab0a22e52a6f2d35f4a1539/hydrometlib-2.0.0.tar.gz", hash = "sha256:a157273f0b76418bebadef9e0b0588313a6714a26aad1efea0d6058a86e721bd", size = 695509, upload-time = "2026-12-02T16:36:57.543Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7b/bb/d50425750757e007759241b1439d445f33c80253418c7477687f551e8e5a/hydrometlib-1.1.1-py3-none-any.whl", hash = "sha256:f7ccf0c4e96791323f499ff90440520f25fb72039d05f4b775f517698a314861", size = 28159, upload-time = "2026-10-19T09:14:13.673Z" },
+    { url = "https://files.pythonhosted.org/packages/78/52/62f5ef886c385c135c8e5de043c17970e7dec4f9a0f1aaacc992d0aa2fec/hydrometlib-2.0.0-py3-none-any.whl", hash = "sha256:b1a79a60ba854ab76993b4d57ac7e4c3d6ca8c652f45994e51290fa48564f7cc", size = 31077, upload-time = "2026-12-02T16:36:56.375Z" },
 ]
 
 [[package]]
@@ -1542,7 +1542,7 @@ wheels = [
 
 [[package]]
 name = "ukceh-time-stream"
-version = "4.0.2"
+version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "isoperiod" },
@@ -1550,9 +1550,9 @@ dependencies = [
     { name = "polars" },
     { name = "scipy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/dc/c4/46e18001c98cfceaf4a320e5fcfc5cb1e280d7a954a9035162c680f916d6/ukceh_time_stream-4.0.2.tar.gz", hash = "sha256:de3eda879f87bee19bfeee51d2129eebb7e8149a700ef10cd3e935fd460d9d5e", size = 871281, upload-time = "2026-11-13T14:29:12.384Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a0/7c/2b4d3fac04e47e504d4640035b7edeac1bf5172318769af4b8e1e227268d/ukceh_time_stream-4.1.0.tar.gz", hash = "sha256:6224011f1e78ed031f733364a51263b7aaeb13bb1abc785877c37c789e90000a", size = 876092, upload-time = "2026-12-02T16:18:51.133Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/34/e2/040ed273cee823607cbf6fe15ec922d23b9fb3a2544abe630d7cda7bca35/ukceh_time_stream-4.0.2-py3-none-any.whl", hash = "sha256:bb8c788594a373858e44e4e3da3b4a0363a1da04a4bebb34e0f4a74fd8325bb4", size = 74130, upload-time = "2026-11-13T14:29:10.742Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/61/fe3138dfd371b246a50abd217eecb5d10cd10a253a027919bb4ee4aecded/ukceh_time_stream-4.1.0-py3-none-any.whl", hash = "sha256:cce7609a1c9f5beab9c77f78b450e99bbcbd063e886e47f94ac6890da4c46762", size = 75204, upload-time = "2026-12-02T16:18:49.86Z" },
 ]
 
 [[package]]
