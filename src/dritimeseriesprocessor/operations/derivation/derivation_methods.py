@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 
 import polars as pl
 import time_stream as ts
-from hydrometlib import cosmos, evapotranspiration, meteorology
+from hydrometlib import cosmos, evapotranspiration, meteorology, solar
 from isoperiod import Period
 
 from dritimeseriesprocessor.models.domain_models.processing_config import DataProcessingMethodConfig
@@ -297,7 +297,7 @@ class AbsoluteHumidity(DerivationMethod):
 class SolarZenith(DerivationMethod):
     """Calculate Solar Zenith - the angle of the sun from the vertical.
 
-    See `hydrometlib.meteorology.solar_zenith` for the science.
+    See `hydrometlib.solar.solar_zenith` for the science.
 
     Needs no input datasets - the angle only depends on the time and the site's latitude, so it is calculated for every
     time step in the processing window.
@@ -309,7 +309,7 @@ class SolarZenith(DerivationMethod):
     name = "solar_zenith"
 
     def expr(self, columns: dict[str, pl.Expr]) -> pl.Expr:
-        return meteorology.solar_zenith(time=columns["time"], latitude=self.config.params["lat"])
+        return solar.solar_zenith(time=columns["time"], latitude=self.config.params["lat"])
 
     def merge_inputs(self, config: DataProcessingMethodConfig, tf_map: dict, columns: dict) -> tuple:
         """Build the time steps to calculate for, instead of merging input datasets.
