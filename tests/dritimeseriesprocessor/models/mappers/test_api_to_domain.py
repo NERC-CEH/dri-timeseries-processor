@@ -630,6 +630,25 @@ class TestExtractArguments:
         }
         assert result == expected
 
+    def test_extract_argument_value_list_is_kept(self) -> None:
+        """Test that a parameter given several values in one argument keeps them all."""
+        data = [
+            {
+                "@id": "arg1_id",
+                "hasValue": {
+                    "@id": "value1_id",
+                    "value": [7999.0, 8999.0],
+                    "@type": [{"@id": "http://schema.org/PropertyValue"}],
+                },
+                "parameter": {"@id": "http://fdri.ceh.ac.uk/ref/common/parameter/value"},
+                "@type": [{"@id": "http://fdri.ceh.ac.uk/vocab/metadata/ConfigurationArgument"}],
+            },
+        ]
+
+        api_model = [ArgumentItem.model_validate(arg) for arg in data]
+        result = extract_arguments(api_model, MagicMock())
+        assert result == {"value": [7999.0, 8999.0]}
+
     def test_extract_argument_annotation_time_variable_series(self) -> None:
         """Tests that an annotation argument resolving to a time-variable series"""
         data = [
