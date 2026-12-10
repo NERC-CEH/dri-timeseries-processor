@@ -5,6 +5,7 @@ Prometheus metrics utilities for the time-series processing pipeline.
 import logging
 
 from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, push_to_gateway
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_incrementing
 
 logger = logging.getLogger(__name__)
 
@@ -50,13 +51,26 @@ class Metrics:
         The grouping key attaches a `site` label to every metric pushed here (dataset-level counters get
         both `site` and `dataset`), and stops concurrent per-site pods that share a job from overwriting
         each other's pushed metrics.
+
+        Failed pushes are retried with a longer wait before each new attempt. If every attempt fails, a warning
+        is logged and the run carries on, since missing metrics shouldn't make the run look like it failed.
         """
         try:
-            push_to_gateway(
-                gateway=self.pushgateway_url,
-                job=self.job_name,
-                registry=self.registry,
-                grouping_key={"site": self.site},
-            )
-        except Exception:
-            logger.exception("Failed to export metrics to pushgateway")
+            self._push_to_gateway()
+        except Exception as error:
+            logger.warning(f"Failed to export metrics to pushgateway: {error}")
+
+    @retry(
+        retry=retry_if_exception_type(OSError),
+        wait=wait_incrementing(start=10, increment=10),
+        stop=stop_after_attempt(3),
+        reraise=True,
+    )
+    def _push_to_gateway(self) -> None:
+        """Push the registry to the pushgateway once, raising if the push fails."""
+        push_to_gateway(
+            gateway=self.pushgateway_url,
+            job=self.job_name,
+            registry=self.registry,
+            grouping_key={"site": self.site},
+        )
