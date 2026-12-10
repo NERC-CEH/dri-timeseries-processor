@@ -1,6 +1,8 @@
+import logging
 import math
 import time
-from unittest.mock import patch
+from collections.abc import Iterator
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -10,6 +12,13 @@ from dritimeseriesprocessor.metrics.metrics import Metrics
 @pytest.fixture
 def metrics() -> Metrics:
     return Metrics("dummy-url", "test-job", site="site-a")
+
+
+@pytest.fixture
+def mock_retry_sleep() -> Iterator[MagicMock]:
+    """Skip the real wait between push attempts."""
+    with patch.object(Metrics._push_to_gateway.retry, "sleep") as mock_sleep:
+        yield mock_sleep
 
 
 class TestMetrics:
@@ -57,7 +66,19 @@ class TestMetrics:
             grouping_key={"site": "site-a"},
         )
 
-    def test_export_does_not_raise_when_push_fails(self, metrics: Metrics) -> None:
-        """Test that a failure to reach the pushgateway is logged and swallowed rather than ending the run."""
-        with patch("dritimeseriesprocessor.metrics.metrics.push_to_gateway", side_effect=OSError("gateway down")):
+    @pytest.mark.usefixtures("mock_retry_sleep")
+    def test_export_retries_then_warns_when_push_keeps_failing(
+        self, metrics: Metrics, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        """Tests that a push that keeps failing is retried, then logged as a warning without raising."""
+        with (
+            caplog.at_level(logging.WARNING),
+            patch(
+                "dritimeseriesprocessor.metrics.metrics.push_to_gateway", side_effect=OSError("gateway down")
+            ) as mock_push,
+        ):
             metrics.export_metrics_to_pushgateway()
+
+        assert mock_push.call_count > 1
+        assert [record.levelno for record in caplog.records] == [logging.WARNING]
+        assert "gateway down" in caplog.records[0].getMessage()
