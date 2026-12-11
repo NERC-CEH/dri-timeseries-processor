@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 import polars as pl
 import pytest
 import time_stream as ts
-from hydrometlib import evapotranspiration, meteorology
+from hydrometlib import evapotranspiration, meteorology, solar
 from isoperiod import Period
 from polars.testing import assert_frame_equal
 
@@ -247,7 +247,7 @@ class TestSolarZenith:
         """Tests that the angle at each time step is the one hydrometlib calculates for that time and latitude."""
         result = SolarZenith().run(self.create_config())
 
-        expected = meteorology.solar_zenith(time=result.df["time"], latitude=self.LATITUDE)
+        expected = solar.solar_zenith(time=result.df["time"], latitude=self.LATITUDE)
         assert result.df["solar_zenith"].to_list() == expected.to_list()
         assert result.df["solar_zenith"].null_count() == 0
 

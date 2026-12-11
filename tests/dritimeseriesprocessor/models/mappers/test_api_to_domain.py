@@ -528,6 +528,66 @@ class TestExtractArguments:
         }
         assert result == expected
 
+    def test_extract_argument_site_attribute(self) -> None:
+        """Test that site_attribute values are looked up in the site metadata, one entry per attribute."""
+        data = [
+            {
+                "@id": "arg1_id",
+                "hasValue": {
+                    "@id": "value1_id",
+                    "value": ["LAT", "LON"],
+                    "@type": [{"@id": "http://schema.org/PropertyValue"}],
+                },
+                "parameter": {"@id": "http://fdri.ceh.ac.uk/ref/common/parameter/site_attribute"},
+                "@type": [{"@id": "http://fdri.ceh.ac.uk/vocab/metadata/ConfigurationArgument"}],
+            },
+        ]
+
+        api_model = [ArgumentItem.model_validate(arg) for arg in data]
+        site = SiteMetadata(site_id="site", network="net", lat=55.8, lon=-3.2)
+        result = extract_arguments(api_model, site)
+        assert result == {"lat": 55.8, "lon": -3.2}
+
+    def test_extract_argument_single_site_attribute(self) -> None:
+        """Test that a single site_attribute, given as a string or a one item list, still resolves to its value."""
+        for value in ("LAT", ["LAT"]):
+            data = [
+                {
+                    "@id": "arg1_id",
+                    "hasValue": {
+                        "@id": "value1_id",
+                        "value": value,
+                        "@type": [{"@id": "http://schema.org/PropertyValue"}],
+                    },
+                    "parameter": {"@id": "http://fdri.ceh.ac.uk/ref/common/parameter/site_attribute"},
+                    "@type": [{"@id": "http://fdri.ceh.ac.uk/vocab/metadata/ConfigurationArgument"}],
+                },
+            ]
+
+            api_model = [ArgumentItem.model_validate(arg) for arg in data]
+            site = SiteMetadata(site_id="site", network="net", lat=55.8, lon=-3.2)
+            assert extract_arguments(api_model, site) == {"lat": 55.8}
+
+    def test_extract_argument_site_attribute_not_string(self) -> None:
+        """Test that a site_attribute key that is not a string raises an error."""
+        data = [
+            {
+                "@id": "arg1_id",
+                "hasValue": {
+                    "@id": "value1_id",
+                    "value": ["LAT", 5],
+                    "@type": [{"@id": "http://schema.org/PropertyValue"}],
+                },
+                "parameter": {"@id": "http://fdri.ceh.ac.uk/ref/common/parameter/site_attribute"},
+                "@type": [{"@id": "http://fdri.ceh.ac.uk/vocab/metadata/ConfigurationArgument"}],
+            },
+        ]
+
+        api_model = [ArgumentItem.model_validate(arg) for arg in data]
+        site = SiteMetadata(site_id="site", network="net", lat=55.8, lon=-3.2)
+        with pytest.raises(ValueError, match="Expected string site_attribute key"):
+            extract_arguments(api_model, site)
+
     def test_extract_argument_multiple_values(self) -> None:
         """Test that arguments with the same parameter name extract into a list."""
         data = [
@@ -569,6 +629,25 @@ class TestExtractArguments:
             "same_name_value": [1, 2, 3],
         }
         assert result == expected
+
+    def test_extract_argument_value_list_is_kept(self) -> None:
+        """Test that a parameter given several values in one argument keeps them all."""
+        data = [
+            {
+                "@id": "arg1_id",
+                "hasValue": {
+                    "@id": "value1_id",
+                    "value": [7999.0, 8999.0],
+                    "@type": [{"@id": "http://schema.org/PropertyValue"}],
+                },
+                "parameter": {"@id": "http://fdri.ceh.ac.uk/ref/common/parameter/value"},
+                "@type": [{"@id": "http://fdri.ceh.ac.uk/vocab/metadata/ConfigurationArgument"}],
+            },
+        ]
+
+        api_model = [ArgumentItem.model_validate(arg) for arg in data]
+        result = extract_arguments(api_model, MagicMock())
+        assert result == {"value": [7999.0, 8999.0]}
 
     def test_extract_argument_annotation_time_variable_series(self) -> None:
         """Tests that an annotation argument resolving to a time-variable series"""

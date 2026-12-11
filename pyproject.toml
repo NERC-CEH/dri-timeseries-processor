@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dri-timeseries-processor"
-version = "0.12.0"
+version = "0.13.0"
 description = "Timeseries processor service."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -42,7 +42,7 @@ dependencies = [
     "duckdb>=1.5.4",
     "dri-utils @ git+https://github.com/NERC-CEH/dri-utils.git",
     "httpx",
-    "hydrometlib",
+    "hydrometlib>=2.0.0",
     "isodate",
     "isoperiod",
     "polars>=1.42.1",
@@ -50,7 +50,7 @@ dependencies = [
     "pyarrow>=25.0.0",
     "pydantic>=2.8.2",
     "tenacity",
-    "ukceh-time-stream>=4.0.0",
+    "ukceh-time-stream>=4.1.0",
 ]
 
 [project.urls]
