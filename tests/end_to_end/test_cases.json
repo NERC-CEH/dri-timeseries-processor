@@ -181,6 +181,30 @@
             "periodicities": ["P1D"],
             "start_date": "2020-08-18",
             "end_date": "2020-08-20"
+          },
+          {
+            "id": "auchencorth-measured-qc-infill",
+            "description": "Test of measured variables at Auchencorth: TA with a range check only, SW_IN with a range check and the night-time fill (fill_night_time), and D_SNOW with a one-sided comparison check.",
+            "network": "ncuk",
+            "sites": ["ncuk-uk-amo"],
+            "measured_variables": ["TA_4_1_1", "SW_IN_5_1_1", "D_SNOW_4_1_1"],
+            "derived_variables": [],
+            "aggregated_variables": [],
+            "periodicities": ["PT30M"],
+            "start_date": "2026-10-03",
+            "end_date": "2026-10-05"
+          },
+          {
+            "id": "auchencorth-derived-mean",
+            "description": "Test of derived variables at Auchencorth: SWC is the mean of the four soil water content sensors and G is the mean of the two soil heat flux plates.",
+            "network": "ncuk",
+            "sites": ["ncuk-uk-amo"],
+            "measured_variables": [],
+            "derived_variables": ["SWC", "G"],
+            "aggregated_variables": [],
+            "periodicities": ["PT30M"],
+            "start_date": "2026-10-03",
+            "end_date": "2026-10-05"
           }
       ]
 }

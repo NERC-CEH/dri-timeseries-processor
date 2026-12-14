@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "@id": "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme?_sort=%40id&_limit=500",
+    "publisher": "UK Centre for Ecology & Hydrology",
+    "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "licenseName": "OGL 3",
+    "comment": "",
+    "version": "1.0.0",
+    "hasFormat": [
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme.rdf?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme.json?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme.csv?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme.geojson?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme.html?_limit=500&_sort=%40id",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme.ttl?_limit=500&_sort=%40id"
+    ]
+  },
+  "items": [
+    {
+      "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme",
+      "title": [
+        "Auchencorth Moss Quality Control Flag Scheme"
+      ],
+      "hasTopConcept": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme/battery_v",
+          "prefLabel": [
+            "battery_v"
+          ],
+          "value": 2
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme/samples",
+          "prefLabel": [
+            "samples"
+          ],
+          "value": 4
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme/spike",
+          "prefLabel": [
+            "spike"
+          ],
+          "value": 16
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme/error_code",
+          "prefLabel": [
+            "error_code"
+          ],
+          "value": 8
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme/flatline",
+          "prefLabel": [
+            "flatline"
+          ],
+          "value": 32
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme/comparison",
+          "prefLabel": [
+            "comparison"
+          ],
+          "value": 64
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme/range",
+          "prefLabel": [
+            "range"
+          ],
+          "value": 1
+        }
+      ],
+      "flagType": {
+        "@id": "http://fdri.ceh.ac.uk/ref/common/flag_type/quality_control_flags"
+      }
+    }
+  ]
+}

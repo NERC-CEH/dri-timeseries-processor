@@ -1,0 +1,513 @@
+{
+  "meta": {
+    "@id": "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset?originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&sourceColumnName=TA_4_1_1&sourceColumnName=SW_IN_5_1_1&sourceColumnName=D_SNOW_4_1_1&measure.periodicity=PT30M&_view=timeseries&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&_sort=%40id&_limit=500",
+    "publisher": "UK Centre for Ecology & Hydrology",
+    "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "licenseName": "OGL 3",
+    "comment": "",
+    "version": "1.0.0",
+    "hasFormat": [
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.csv?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=TA_4_1_1&sourceColumnName=SW_IN_5_1_1&sourceColumnName=D_SNOW_4_1_1",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.ttl?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=TA_4_1_1&sourceColumnName=SW_IN_5_1_1&sourceColumnName=D_SNOW_4_1_1",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.html?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=TA_4_1_1&sourceColumnName=SW_IN_5_1_1&sourceColumnName=D_SNOW_4_1_1",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.geojson?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=TA_4_1_1&sourceColumnName=SW_IN_5_1_1&sourceColumnName=D_SNOW_4_1_1",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.json?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=TA_4_1_1&sourceColumnName=SW_IN_5_1_1&sourceColumnName=D_SNOW_4_1_1",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.rdf?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=TA_4_1_1&sourceColumnName=SW_IN_5_1_1&sourceColumnName=D_SNOW_4_1_1"
+    ],
+    "limit": 500
+  },
+  "items": [
+    {
+      "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-d_snow_4_1_1-sd_30min_processed",
+      "title": [
+        "Snow depth"
+      ],
+      "@type": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesDataset"
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/default/def/OutputDataset"
+        }
+      ],
+      "identifier": [
+        "name_local|D_SNOW_4_1_1_Avg",
+        "name_dt|D_SNOW_4_1_1",
+        "id|UK-AMO"
+      ],
+      "processingLevel": {
+        "@id": "http://fdri.ceh.ac.uk/ref/common/processing-level/processed",
+        "prefLabel": [
+          "Processed"
+        ]
+      },
+      "methodology": {
+        "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-d_snow_4_1_1-sd_30min-plan",
+        "@type": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesPlan"
+          }
+        ],
+        "rawConfiguration": "[\"ncuk-uk-amo-d_snow_4_1_1-sd_30min-load_raw\",\"ncuk-uk-amo-d_snow_4_1_1-sd_30min-comparison\"]",
+        "uses": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-d_snow_4_1_1-sd_30min_raw"
+          }
+        ],
+        "hasPart": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-d_snow_4_1_1-sd_30min-plan#step-1",
+            "index": 1,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-d_snow_4_1_1-sd_30min-comparison"
+            }
+          },
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-d_snow_4_1_1-sd_30min-plan#step-0",
+            "index": 0,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-d_snow_4_1_1-sd_30min-load_raw"
+            }
+          }
+        ]
+      },
+      "measure": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/measure/snow_depth-mean_prec-cm-pt30m-pt30m",
+          "variable": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/cop/snow_depth",
+            "prefLabel": [
+              "Snow depth"
+            ]
+          },
+          "hasUnit": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/unit/cm",
+            "prefLabel": [
+              "cm"
+            ]
+          },
+          "aggregation": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/aggregation/mean",
+            "prefLabel": [
+              "Mean"
+            ]
+          },
+          "periodicity": "PT30M",
+          "resolution": "PT30M",
+          "minValue": 0.0,
+          "valueTimeAnchor": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/time-anchor/prec",
+            "prefLabel": [
+              "Preceding period"
+            ]
+          }
+        }
+      ],
+      "distribution": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-d_snow_4_1_1-sd_30min_processed#distribution-0",
+          "format": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/format/application_vnd.apache.parquet",
+            "label": [
+              "Apache Parquet"
+            ]
+          },
+          "accessUrl": [
+            "s3://e2e-output/network=NCUK/collection=PROCESSED_30MIN/site=UK-AMO/"
+          ]
+        }
+      ],
+      "sourceColumnName": "D_SNOW_4_1_1",
+      "sourceTimeColumnName": "TIMESTAMP",
+      "originatingSite": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/site/ncuk-uk-amo"
+        }
+      ],
+      "originatingProgramme": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/programme/ncuk"
+        }
+      ],
+      "dependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-d_snow_4_1_1-sd_30min_raw",
+          "label": [
+            "Snow depth"
+          ],
+          "identifier": [
+            "name_local|D_SNOW_4_1_1_Avg",
+            "name_dt|D_SNOW_4_1_1",
+            "id|UK-AMO"
+          ]
+        }
+      ],
+      "directDependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-d_snow_4_1_1-sd_30min_raw",
+          "label": [
+            "Snow depth"
+          ],
+          "identifier": [
+            "name_local|D_SNOW_4_1_1_Avg",
+            "name_dt|D_SNOW_4_1_1",
+            "id|UK-AMO"
+          ]
+        }
+      ],
+      "hasFlagColumn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-d_snow_4_1_1-sd_30min_processed#flag-column-2",
+          "columnName": "D_SNOW_4_1_1_INFILL_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_infill_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-d_snow_4_1_1-sd_30min_processed#flag-column-1",
+          "columnName": "D_SNOW_4_1_1_QC_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-d_snow_4_1_1-sd_30min_processed#flag-column-0",
+          "columnName": "D_SNOW_4_1_1_CORE_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-sw_in_5_1_1-swi_30min_processed",
+      "title": [
+        "Shortwave incoming radiation (SW_IN_5_1_1)"
+      ],
+      "@type": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesDataset"
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/default/def/OutputDataset"
+        }
+      ],
+      "identifier": [
+        "name_dt|SW_IN_5_1_1",
+        "name_local|SW_IN_5_1_1_Avg",
+        "id|UK-AMO"
+      ],
+      "processingLevel": {
+        "@id": "http://fdri.ceh.ac.uk/ref/common/processing-level/processed",
+        "prefLabel": [
+          "Processed"
+        ]
+      },
+      "methodology": {
+        "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-sw_in_5_1_1-swi_30min-plan",
+        "@type": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesPlan"
+          }
+        ],
+        "rawConfiguration": "[\"ncuk-uk-amo-sw_in_5_1_1-swi_30min-load_raw\",\"ncuk-uk-amo-sw_in_5_1_1-swi_30min-range\",\"ncuk-uk-amo-sw_in_5_1_1-swi_30min-fill_night_time\"]",
+        "uses": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-sw_in_5_1_1-swi_30min_raw"
+          }
+        ],
+        "hasPart": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-sw_in_5_1_1-swi_30min-plan#step-1",
+            "index": 1,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-sw_in_5_1_1-swi_30min-range"
+            }
+          },
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-sw_in_5_1_1-swi_30min-plan#step-2",
+            "index": 2,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-sw_in_5_1_1-swi_30min-fill_night_time"
+            }
+          },
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-sw_in_5_1_1-swi_30min-plan#step-0",
+            "index": 0,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-sw_in_5_1_1-swi_30min-load_raw"
+            }
+          }
+        ]
+      },
+      "measure": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/measure/swin-mean_prec-wm-2-pt30m-pt30m",
+          "variable": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/cop/swin",
+            "prefLabel": [
+              "Incoming shortwave radiation"
+            ]
+          },
+          "hasUnit": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/unit/wm-2",
+            "prefLabel": [
+              "Wm-2"
+            ]
+          },
+          "aggregation": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/aggregation/mean",
+            "prefLabel": [
+              "Mean"
+            ]
+          },
+          "periodicity": "PT30M",
+          "resolution": "PT30M",
+          "minValue": 0.0,
+          "valueTimeAnchor": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/time-anchor/prec",
+            "prefLabel": [
+              "Preceding period"
+            ]
+          }
+        }
+      ],
+      "distribution": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-sw_in_5_1_1-swi_30min_processed#distribution-0",
+          "format": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/format/application_vnd.apache.parquet",
+            "label": [
+              "Apache Parquet"
+            ]
+          },
+          "accessUrl": [
+            "s3://e2e-output/network=NCUK/collection=PROCESSED_30MIN/site=UK-AMO/"
+          ]
+        }
+      ],
+      "sourceColumnName": "SW_IN_5_1_1",
+      "sourceTimeColumnName": "TIMESTAMP",
+      "originatingSite": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/site/ncuk-uk-amo"
+        }
+      ],
+      "originatingProgramme": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/programme/ncuk"
+        }
+      ],
+      "dependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-sw_in_5_1_1-swi_30min_raw",
+          "label": [
+            "Shortwave incoming radiation (SW_IN_5_1_1)"
+          ],
+          "identifier": [
+            "name_dt|SW_IN_5_1_1",
+            "name_local|SW_IN_5_1_1_Avg",
+            "id|UK-AMO"
+          ]
+        }
+      ],
+      "directDependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-sw_in_5_1_1-swi_30min_raw",
+          "label": [
+            "Shortwave incoming radiation (SW_IN_5_1_1)"
+          ],
+          "identifier": [
+            "name_dt|SW_IN_5_1_1",
+            "name_local|SW_IN_5_1_1_Avg",
+            "id|UK-AMO"
+          ]
+        }
+      ],
+      "hasFlagColumn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-sw_in_5_1_1-swi_30min_processed#flag-column-0",
+          "columnName": "SW_IN_5_1_1_CORE_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-sw_in_5_1_1-swi_30min_processed#flag-column-2",
+          "columnName": "SW_IN_5_1_1_INFILL_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_infill_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-sw_in_5_1_1-swi_30min_processed#flag-column-1",
+          "columnName": "SW_IN_5_1_1_QC_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-ta_4_1_1-tai_30min_processed",
+      "title": [
+        "Air temperature (TA_4_1_1)"
+      ],
+      "@type": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesDataset"
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/default/def/OutputDataset"
+        }
+      ],
+      "identifier": [
+        "name_dt|TA_4_1_1",
+        "name_local|TA_4_1_1_Avg",
+        "id|UK-AMO"
+      ],
+      "processingLevel": {
+        "@id": "http://fdri.ceh.ac.uk/ref/common/processing-level/processed",
+        "prefLabel": [
+          "Processed"
+        ]
+      },
+      "methodology": {
+        "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-ta_4_1_1-tai_30min-plan",
+        "@type": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesPlan"
+          }
+        ],
+        "rawConfiguration": "[\"ncuk-uk-amo-ta_4_1_1-tai_30min-load_raw\",\"ncuk-uk-amo-ta_4_1_1-tai_30min-range\"]",
+        "uses": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-ta_4_1_1-tai_30min_raw"
+          }
+        ],
+        "hasPart": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-ta_4_1_1-tai_30min-plan#step-0",
+            "index": 0,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-ta_4_1_1-tai_30min-load_raw"
+            }
+          },
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-ta_4_1_1-tai_30min-plan#step-1",
+            "index": 1,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-ta_4_1_1-tai_30min-range"
+            }
+          }
+        ]
+      },
+      "measure": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/measure/temp_air-mean_prec-degc-pt30m-pt30m",
+          "variable": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/cop/temp_air",
+            "prefLabel": [
+              "Air temperature"
+            ]
+          },
+          "hasUnit": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/unit/degc",
+            "prefLabel": [
+              "Deg Celsius"
+            ]
+          },
+          "aggregation": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/aggregation/mean",
+            "prefLabel": [
+              "Mean"
+            ]
+          },
+          "periodicity": "PT30M",
+          "resolution": "PT30M",
+          "valueTimeAnchor": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/time-anchor/prec",
+            "prefLabel": [
+              "Preceding period"
+            ]
+          }
+        }
+      ],
+      "distribution": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-ta_4_1_1-tai_30min_processed#distribution-0",
+          "format": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/format/application_vnd.apache.parquet",
+            "label": [
+              "Apache Parquet"
+            ]
+          },
+          "accessUrl": [
+            "s3://e2e-output/network=NCUK/collection=PROCESSED_30MIN/site=UK-AMO/"
+          ]
+        }
+      ],
+      "sourceColumnName": "TA_4_1_1",
+      "sourceTimeColumnName": "TIMESTAMP",
+      "originatingSite": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/site/ncuk-uk-amo"
+        }
+      ],
+      "originatingProgramme": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/programme/ncuk"
+        }
+      ],
+      "dependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-ta_4_1_1-tai_30min_raw",
+          "label": [
+            "Air temperature (TA_4_1_1)"
+          ],
+          "identifier": [
+            "name_dt|TA_4_1_1",
+            "name_local|TA_4_1_1_Avg",
+            "id|UK-AMO"
+          ]
+        }
+      ],
+      "directDependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-ta_4_1_1-tai_30min_raw",
+          "label": [
+            "Air temperature (TA_4_1_1)"
+          ],
+          "identifier": [
+            "name_dt|TA_4_1_1",
+            "name_local|TA_4_1_1_Avg",
+            "id|UK-AMO"
+          ]
+        }
+      ],
+      "hasFlagColumn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-ta_4_1_1-tai_30min_processed#flag-column-1",
+          "columnName": "TA_4_1_1_QC_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-ta_4_1_1-tai_30min_processed#flag-column-2",
+          "columnName": "TA_4_1_1_INFILL_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_infill_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-ta_4_1_1-tai_30min_processed#flag-column-0",
+          "columnName": "TA_4_1_1_CORE_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme"
+          }
+        }
+      ]
+    }
+  ]
+}
