@@ -228,8 +228,9 @@ Processes everything for a network's sites over each site's full operating dates
 
 For each site, processing runs from the site's start date in the metadata to its end date (or today, if the site is
 still open). The range is processed one calendar year at a time, oldest first, so years before a site opened are never
-attempted. A failed year or site does not stop the rest of the run; all failures are reported at the end and the exit
-code is non-zero.
+attempted. With `--whole-range`, each site's range is processed as one chunk instead (see
+[Whole Range](#whole-range)). A failed year or site does not stop the rest of the run; all failures are reported at the
+end and the exit code is non-zero.
 
 There are no `--variables`, `--periodicities`, `--start-date`, `--end-date` or `--lookback` options. A site with no
 start date in the metadata is skipped and reported as a failure.
@@ -240,6 +241,7 @@ start date in the metadata is skipped and reported as a failure.
 python -m dritimeseriesprocessor historic
   --network NETWORK
   [--sites SITE [SITE ...]]
+  [--whole-range]
 ```
 
 By default, all sites for the network are processed. Pass `--sites` to limit the run to specific sites - any listed
@@ -357,8 +359,8 @@ date is moved forward to when the first selected site opened. See
 
 ### Whole Range
 
-Optional, for `from-selection`, `from-cross-product` and `from-datasets`. Processes the whole date range as one chunk
-instead of one calendar year at a time:
+Optional, for `from-selection`, `from-cross-product`, `from-datasets` and `historic`. Processes the whole date range as
+one chunk instead of one calendar year at a time. In `historic` mode, each site's full operating dates are one chunk:
 
 ```bash
 --whole-range
