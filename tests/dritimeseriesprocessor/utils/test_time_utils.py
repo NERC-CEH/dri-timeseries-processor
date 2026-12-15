@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from dritimeseriesprocessor.utils.time_utils import split_into_calendar_years, to_datetime
+from dritimeseriesprocessor.utils.time_utils import plan_date_ranges, split_into_calendar_years, to_datetime
 
 
 class TestToDatetime:
@@ -39,3 +39,22 @@ class TestSplitIntoCalendarYears:
     def test_end_before_start_gives_no_chunks(self) -> None:
         """Tests that a range ending before it starts gives no chunks."""
         assert split_into_calendar_years(date(2024, 5, 1), date(2024, 4, 1)) == []
+
+
+class TestPlanDateRanges:
+    def test_without_whole_range_the_range_is_split_into_calendar_years(self) -> None:
+        """Tests that with whole_range off, the range is split into calendar years."""
+        assert plan_date_ranges(date(2019, 6, 15), date(2020, 2, 10), whole_range=False) == [
+            (datetime(2019, 6, 15), datetime(2019, 12, 31)),
+            (datetime(2020, 1, 1), datetime(2020, 2, 10)),
+        ]
+
+    def test_with_whole_range_a_multi_year_range_is_kept_as_one_range_from_midnight(self) -> None:
+        """Tests that with whole_range on, a multi-year range is one range, with times of day dropped."""
+        assert plan_date_ranges(datetime(2019, 6, 15, 10, 30), date(2021, 2, 10), whole_range=True) == [
+            (datetime(2019, 6, 15), datetime(2021, 2, 10))
+        ]
+
+    def test_with_whole_range_end_before_start_gives_no_ranges(self) -> None:
+        """Tests that with whole_range on, a range ending before it starts gives no ranges."""
+        assert plan_date_ranges(date(2024, 5, 1), date(2024, 4, 1), whole_range=True) == []

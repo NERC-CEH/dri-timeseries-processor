@@ -22,27 +22,30 @@ END = datetime(2024, 1, 31)
 
 class TestCreateRunMode:
     def test_standard_config_creates_a_standard_run(self) -> None:
-        """Tests that a standard run config creates a StandardRun with its selection, dates and the app config."""
+        """Tests that a standard run config creates a StandardRun with its selection, dates, whole_range flag and the
+        app config."""
         selection: list[Selection] = [DimensionSelection(network="cosmos")]
 
-        run_mode = create_run_mode(StandardRunConfig(selection, START, END), CONFIG)
+        run_mode = create_run_mode(StandardRunConfig(selection, START, END, whole_range=True), CONFIG)
 
         assert isinstance(run_mode, StandardRun)
-        assert (run_mode.cfg, run_mode.selection, run_mode.start_date, run_mode.end_date) == (
-            CONFIG,
-            selection,
-            START,
-            END,
-        )
+        assert (
+            run_mode.cfg,
+            run_mode.selection,
+            run_mode.start_date,
+            run_mode.end_date,
+            run_mode.whole_range,
+        ) == (CONFIG, selection, START, END, True)
 
     def test_historic_config_creates_a_historic_run(self) -> None:
-        """Tests that a historic run config creates a HistoricRun with its selection and the app config."""
+        """Tests that a historic run config creates a HistoricRun with its selection, whole_range flag and the app
+        config."""
         selection = HistoricSelection(network="cosmos")
 
-        run_mode = create_run_mode(HistoricRunConfig(selection), CONFIG)
+        run_mode = create_run_mode(HistoricRunConfig(selection, whole_range=True), CONFIG)
 
         assert isinstance(run_mode, HistoricRun)
-        assert (run_mode.cfg, run_mode.selection) == (CONFIG, selection)
+        assert (run_mode.cfg, run_mode.selection, run_mode.whole_range) == (CONFIG, selection, True)
 
     def test_list_sites_config_creates_a_list_sites_run(self) -> None:
         """Tests that a list-sites run config creates a ListSitesRun with its selection, dates and the app config."""

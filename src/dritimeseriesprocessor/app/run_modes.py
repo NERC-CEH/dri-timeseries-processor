@@ -28,7 +28,7 @@ from dritimeseriesprocessor.processing.time_series_processor import TimeSeriesPr
 from dritimeseriesprocessor.routers.data.data_router import S3DataRouter
 from dritimeseriesprocessor.routers.metadata.metadata_router import MetadataRouter
 from dritimeseriesprocessor.storage.storage_client import S3StorageClient, StorageClient
-from dritimeseriesprocessor.utils.time_utils import split_into_calendar_years, to_datetime
+from dritimeseriesprocessor.utils.time_utils import plan_date_ranges, split_into_calendar_years, to_datetime
 from dritimeseriesprocessor.utils.timer import log_duration
 from dritimeseriesprocessor.utils.urls import PROGRAMME_URI, SITE_URI
 
@@ -263,13 +263,20 @@ class StandardRun(ProcessingRun):
     """Process the selected datasets over the requested date range.
 
     A date range longer than one year is run one calendar year at a time, to limit memory use and data
-    load times. Shorter ranges are run in one go.
+    load times, unless `whole_range` is set. Shorter ranges are run in one go.
 
     For selections made by site, the start date is moved forward to when the first of the selected sites opened, and
     each year only includes the selections with a site open during it.
     """
 
-    def __init__(self, cfg: AppConfig, selection: list[Selection], start_date: datetime, end_date: datetime):
+    def __init__(
+        self,
+        cfg: AppConfig,
+        selection: list[Selection],
+        start_date: datetime,
+        end_date: datetime,
+        whole_range: bool = False,
+    ):
         """Initialise the run.
 
         Args:
@@ -277,11 +284,13 @@ class StandardRun(ProcessingRun):
             selection: Selection specification for which datasets should be processed.
             start_date: Start of the date range to process (inclusive).
             end_date: End of the date range to process (inclusive).
+            whole_range: Process the whole date range as one chunk, instead of one calendar year at a time.
         """
         super().__init__(cfg)
         self.selection = selection
         self.start_date = start_date
         self.end_date = end_date
+        self.whole_range = whole_range
 
     def plan(self) -> list[Chunk]:
         """Work out the date ranges to process, and which selections to include in each.
@@ -309,7 +318,7 @@ class StandardRun(ProcessingRun):
         start_date = self._clamp_start_to_sites(all_sites)
         if start_date != self.start_date:
             logger.info(f"Start date moved forward to {start_date.date()}, when the first selected site opened.")
-        date_ranges = self._split_date_range(start_date, self.end_date)
+        date_ranges = self._split_date_range(start_date, self.end_date, self.whole_range)
         label = ", ".join(str(item) for item in self.selection)
 
         chunks = []
@@ -361,17 +370,21 @@ class StandardRun(ProcessingRun):
         return max(self.start_date, to_datetime(first_opened.date()))
 
     @classmethod
-    def _split_date_range(cls, start_date: datetime, end_date: datetime) -> list[tuple[datetime, datetime]]:
-        """Split a date range into calendar years if it is longer than one full year, otherwise leave it whole.
+    def _split_date_range(
+        cls, start_date: datetime, end_date: datetime, whole_range: bool
+    ) -> list[tuple[datetime, datetime]]:
+        """Split a date range into calendar years if it is longer than one full year and `whole_range` is off,
+        otherwise leave it whole.
 
         Args:
             start_date: Start of the date range (inclusive).
             end_date: End of the date range (inclusive).
+            whole_range: Leave the range whole, however long it is.
 
         Returns:
             The (start, end) date ranges to process, oldest first.
         """
-        if end_date - start_date > timedelta(days=365):
+        if not whole_range and end_date - start_date > timedelta(days=365):
             return split_into_calendar_years(start_date, end_date)
         return [(start_date, end_date)]
 
@@ -391,24 +404,27 @@ class StandardRun(ProcessingRun):
 
 
 class HistoricRun(ProcessingRun):
-    """Process every dataset for a network's sites over each site's full operating dates, one calendar year at a time.
+    """Process every dataset for a network's sites over each site's full operating dates, one calendar year at a time,
+    or in one chunk per site if `whole_range` is set.
 
     A site runs from its start date in the metadata to its end date, or to today if it is still open. A site with no
     start date is skipped and reported as a failure.
     """
 
-    def __init__(self, cfg: AppConfig, selection: HistoricSelection):
+    def __init__(self, cfg: AppConfig, selection: HistoricSelection, whole_range: bool = False):
         """Initialise the run.
 
         Args:
             cfg: Application configuration.
             selection: The network, and optionally the sites, to process.
+            whole_range: Process each site's full operating dates as one chunk, instead of one calendar year at a time.
         """
         super().__init__(cfg)
         self.selection = selection
+        self.whole_range = whole_range
 
     def plan(self) -> list[Chunk]:
-        """Work out the calendar years to process for each site.
+        """Work out the calendar years, or with `whole_range` the single date range, to process for each site.
 
         Returns:
             The chunks to process, site by site and oldest first.
@@ -426,10 +442,16 @@ class HistoricRun(ProcessingRun):
             site_end = min(site.end_date.date(), today) if site.end_date else today
             site_selection: list[Selection] = [DimensionSelection(network=self.selection.network, sites=[site.site_id])]
             site_chunks = [
-                Chunk(site_selection, year_start, year_end, site_name, job_name_suffix=str(year_start.year))
-                for year_start, year_end in split_into_calendar_years(site.start_date, site_end)
-                if site.is_active(year_start, year_end)
+                Chunk(
+                    site_selection,
+                    range_start,
+                    range_end,
+                    site_name,
+                    job_name_suffix=None if self.whole_range else str(range_start.year),
+                )
+                for range_start, range_end in plan_date_ranges(site.start_date, site_end, self.whole_range)
+                if site.is_active(range_start, range_end)
             ]
-            logger.info(f"Site [{site_name}]: {site.start_date.date()} to {site_end}, {len(site_chunks)} year(s).")
+            logger.info(f"Site [{site_name}]: {site.start_date.date()} to {site_end}, {len(site_chunks)} chunk(s).")
             chunks += site_chunks
         return chunks

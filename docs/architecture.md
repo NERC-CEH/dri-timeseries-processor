@@ -298,7 +298,8 @@ after all its upstream dependencies have been completed and are available in mem
 #### Date range and yearly chunks
 
 A date range longer than a year is split into calendar years and run oldest first, so that less data is loaded and
-held in memory at once. Shorter ranges, such as the default two day lookback, are run in one go.
+held in memory at once. Shorter ranges, such as the default two day lookback, are run in one go. The `--whole-range`
+option runs a long range in one go too, for processing that needs the full record at once (e.g. NRFA water years).
 
 Each year gets its own dependency graph and pipeline, built with that year's dates. The graph leaves out sites that
 were not open during the year, and a year in which none of the selected sites were open is skipped. A failed year does

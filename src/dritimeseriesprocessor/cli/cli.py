@@ -72,6 +72,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     date_range_parent = _build_date_range_parent()
     network_parent = _build_network_parent()
+    chunking_parent = _build_chunking_parent()
     subparsers = parser.add_subparsers(dest="mode", required=True)
 
     # Mode A: explicit selections.
@@ -79,7 +80,7 @@ def _build_parser() -> argparse.ArgumentParser:
     # Each --selection option is a combination of site, variable, and periodicity.
     # Example: --selection SITE1 TA PT30M --selection SITE2 PRECIP P1D
     selection_parser = subparsers.add_parser(
-        CliSelectionMode.EXPLICIT.value, parents=[date_range_parent, network_parent]
+        CliSelectionMode.EXPLICIT.value, parents=[date_range_parent, network_parent, chunking_parent]
     )
     selection_parser.add_argument(
         "--selection",
@@ -93,7 +94,7 @@ def _build_parser() -> argparse.ArgumentParser:
     # Mode B: cross-product dimension selectors.
     # Intended for bulk processing - process same variables from multiple sites.
     cross_parser = subparsers.add_parser(
-        CliSelectionMode.CROSS_PRODUCT.value, parents=[date_range_parent, network_parent]
+        CliSelectionMode.CROSS_PRODUCT.value, parents=[date_range_parent, network_parent, chunking_parent]
     )
     cross_parser.add_argument(
         "--sites",
@@ -110,7 +111,9 @@ def _build_parser() -> argparse.ArgumentParser:
     # Mode C: explicit dataset IDs.
     # Request datasets directly by ID - works for both TimeSeriesDataset and ObservationDataset records.
     # No network required - the dataset ID is self-contained.
-    datasets_parser = subparsers.add_parser(CliSelectionMode.FROM_DATASETS.value, parents=[date_range_parent])
+    datasets_parser = subparsers.add_parser(
+        CliSelectionMode.FROM_DATASETS.value, parents=[date_range_parent, chunking_parent]
+    )
     datasets_parser.add_argument(
         "--datasets",
         nargs="+",
@@ -120,7 +123,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     # Mode D: Historic mode
     # Process every dataset for the sites, over each site's full operating dates.
-    historic_parser = subparsers.add_parser(CliSelectionMode.HISTORIC.value, parents=[network_parent])
+    historic_parser = subparsers.add_parser(CliSelectionMode.HISTORIC.value, parents=[network_parent, chunking_parent])
     historic_parser.add_argument(
         "--sites",
         nargs="+",
@@ -192,6 +195,24 @@ def _build_network_parent() -> argparse.ArgumentParser:
     """
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--network", required=True)
+    return parser
+
+
+def _build_chunking_parent() -> argparse.ArgumentParser:
+    """Build a parent parser containing only the --whole-range argument.
+
+    Returns:
+        Parent argument parser with --whole-range arg.
+    """
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument(
+        "--whole-range",
+        action="store_true",
+        help=(
+            "Process the whole date range (in historic mode, each site's full operating dates) as one chunk instead "
+            "of one calendar year at a time."
+        ),
+    )
     return parser
 
 
@@ -312,7 +333,7 @@ def create_historic_run_config(args: argparse.Namespace) -> HistoricRunConfig:
     """
     site_list = _site_uris(args.sites)
     selection = HistoricSelection(network=args.network, sites=site_list)
-    return HistoricRunConfig(selection)
+    return HistoricRunConfig(selection, args.whole_range)
 
 
 def create_list_sites_run_config(parser: argparse.ArgumentParser, args: argparse.Namespace) -> ListSitesRunConfig:
@@ -353,7 +374,7 @@ def create_explicit_run_config(args: argparse.Namespace) -> StandardRunConfig:
         for site, variable, periodicity in args.selection
     ]
     start_date, end_date = _parse_date_args(args)
-    return StandardRunConfig(selection, start_date, end_date)
+    return StandardRunConfig(selection, start_date, end_date, args.whole_range)
 
 
 def create_cross_product_run_config(args: argparse.Namespace) -> StandardRunConfig:
@@ -375,7 +396,7 @@ def create_cross_product_run_config(args: argparse.Namespace) -> StandardRunConf
         )
     ]
     start_date, end_date = _parse_date_args(args)
-    return StandardRunConfig(selection, start_date, end_date)
+    return StandardRunConfig(selection, start_date, end_date, args.whole_range)
 
 
 def create_from_datasets_run_config(args: argparse.Namespace) -> StandardRunConfig:
@@ -390,4 +411,4 @@ def create_from_datasets_run_config(args: argparse.Namespace) -> StandardRunConf
     dataset_ids = [f"{DATASET_URI}/{dataset_id}" for dataset_id in args.datasets]
     selection: list[Selection] = [DatasetIdSelection(dataset_ids=dataset_ids)]
     start_date, end_date = _parse_date_args(args)
-    return StandardRunConfig(selection, start_date, end_date)
+    return StandardRunConfig(selection, start_date, end_date, args.whole_range)

@@ -37,8 +37,8 @@ def split_into_calendar_years(start: date | datetime, end: date | datetime) -> l
     Returns:
         A list of (start, end) datetimes, one per calendar year touched by the range. Empty if `end` is before `start`.
     """
-    start_day = start.date() if isinstance(start, datetime) else start
-    end_day = end.date() if isinstance(end, datetime) else end
+    start_day = _to_date(start)
+    end_day = _to_date(end)
     if end_day < start_day:
         return []
 
@@ -48,3 +48,31 @@ def split_into_calendar_years(start: date | datetime, end: date | datetime) -> l
         chunk_end = min(end_day, date(year, 12, 31))
         chunks.append((to_datetime(chunk_start), to_datetime(chunk_end)))
     return chunks
+
+
+def plan_date_ranges(
+    start: date | datetime, end: date | datetime, whole_range: bool
+) -> list[tuple[datetime, datetime]]:
+    """Split a date range into calendar years, or keep it as one range if `whole_range` is set.
+
+    Args:
+        start: First day of the range (inclusive)
+        end: Last day of the range (inclusive)
+        whole_range: Keep the range whole instead of splitting it into calendar years.
+
+    Returns:
+        A list of (start, end) midnight datetimes, oldest first. Empty if `end` is before `start`.
+    """
+    if not whole_range:
+        return split_into_calendar_years(start, end)
+
+    start_day = _to_date(start)
+    end_day = _to_date(end)
+    if end_day < start_day:
+        return []
+    return [(to_datetime(start_day), to_datetime(end_day))]
+
+
+def _to_date(value: date | datetime) -> date:
+    """Return the date of a datetime, or a date unchanged."""
+    return value.date() if isinstance(value, datetime) else value

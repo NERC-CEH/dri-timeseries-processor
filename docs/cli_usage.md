@@ -48,6 +48,7 @@ python -m dritimeseriesprocessor from-selection
   --network NETWORK
   [--lookback DURATION | --start-date YYYY-MM-DD]
   [--end-date YYYY-MM-DD]
+  [--whole-range]
   --selection SITE VARIABLE PERIODICITY
   [--selection SITE2 VARIABLE2 PERIODICITY2 ...]
 ```
@@ -86,6 +87,7 @@ python -m dritimeseriesprocessor from-cross-product
   --network NETWORK
   [--lookback DURATION | --start-date YYYY-MM-DD]
   [--end-date YYYY-MM-DD]
+  [--whole-range]
   [--sites SITE1 SITE2 ...]
   [--variables VAR1 VAR2 ...]
   [--periodicities PER1 PER2 ...]
@@ -141,6 +143,7 @@ This mode does not require `--network` because the dataset ID is self-contained.
 python -m dritimeseriesprocessor from-datasets
   [--lookback DURATION | --start-date YYYY-MM-DD]
   [--end-date YYYY-MM-DD]
+  [--whole-range]
   --datasets DATASET_ID [DATASET_ID2 ...]
 ```
 
@@ -351,6 +354,19 @@ Optional. Defaults to today:
 Date ranges longer than a year are processed one calendar year at a time, and for selections made by site the start
 date is moved forward to when the first selected site opened. See
 [Date range and yearly chunks](architecture.md#date-range-and-yearly-chunks).
+
+### Whole Range
+
+Optional, for `from-selection`, `from-cross-product` and `from-datasets`. Processes the whole date range as one chunk
+instead of one calendar year at a time:
+
+```bash
+--whole-range
+```
+
+Use it when processing needs to see the full record at once, e.g. NRFA checks that work on water years, which cross
+two calendar years. The whole range is loaded into memory together, so it is meant for small records such as daily
+data, not long runs of sub-daily data.
 
 ## Error Handling
 

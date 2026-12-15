@@ -89,6 +89,7 @@ class StandardRunConfig:
     selection: list[Selection]
     start_date: datetime
     end_date: datetime
+    whole_range: bool = False
 
 
 @dataclass(frozen=True)
@@ -96,6 +97,7 @@ class HistoricRunConfig:
     """Runtime configuration for processing a network's sites over each site's full operating dates."""
 
     selection: HistoricSelection
+    whole_range: bool = False
 
 
 @dataclass(frozen=True)

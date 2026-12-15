@@ -34,10 +34,16 @@ def create_run_mode(run_config: RunConfig, cfg: AppConfig) -> RunMode:
     """
     match run_config:
         case StandardRunConfig():
-            return StandardRun(cfg, run_config.selection, run_config.start_date, run_config.end_date)
+            return StandardRun(
+                cfg,
+                run_config.selection,
+                run_config.start_date,
+                run_config.end_date,
+                run_config.whole_range,
+            )
 
         case HistoricRunConfig():
-            return HistoricRun(cfg, run_config.selection)
+            return HistoricRun(cfg, run_config.selection, run_config.whole_range)
 
         case ListSitesRunConfig():
             return ListSitesRun(cfg, run_config.selection, run_config.start_date, run_config.end_date)
