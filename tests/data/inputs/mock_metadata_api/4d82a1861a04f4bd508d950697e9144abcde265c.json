@@ -23,6 +23,13 @@
       ],
       "hasTopConcept": [
         {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/lw_corr",
+          "prefLabel": [
+            "lw_corr"
+          ],
+          "value": 2
+        },
+        {
           "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/add",
           "prefLabel": [
             "add"
@@ -37,25 +44,11 @@
           "value": 8
         },
         {
-          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/power",
+          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/scalar",
           "prefLabel": [
-            "power"
+            "scalar"
           ],
-          "value": 16
-        },
-        {
-          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/lw_corr",
-          "prefLabel": [
-            "lw_corr"
-          ],
-          "value": 2
-        },
-        {
-          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/wd",
-          "prefLabel": [
-            "wd"
-          ],
-          "value": 32
+          "value": 4
         },
         {
           "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/albedo_south_slope_correction",
@@ -65,11 +58,18 @@
           "value": 128
         },
         {
-          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/scalar",
+          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/power",
           "prefLabel": [
-            "scalar"
+            "power"
           ],
-          "value": 4
+          "value": 16
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/wd",
+          "prefLabel": [
+            "wd"
+          ],
+          "value": 32
         },
         {
           "@id": "http://fdri.ceh.ac.uk/ref/common/cosmos_correction_flag_scheme/clip",

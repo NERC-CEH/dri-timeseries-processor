@@ -135,6 +135,8 @@ class TestMain:
         # Define time column name for different networks
         if network == "nmdb":
             time_col = ["timestamp"]
+        elif network == "ncuk":
+            time_col = ["TIMESTAMP"]
         else:
             time_col = ["time"]
 
@@ -146,7 +148,7 @@ class TestMain:
 
         for date in date_range:
             for site in sites:
-                s3_site_id = site.split("-")[1].upper()
+                s3_site_id = site.split("-", 1)[1].upper()
                 for resolution in periodicities:
                     # Flux/EddyPro datasets encode quality as integer data columns (qc_H, qc_Tau) rather than flag
                     # columns, so check_variables lists the columns to compare instead.

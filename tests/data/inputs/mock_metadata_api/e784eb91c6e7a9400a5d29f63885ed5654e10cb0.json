@@ -14,7 +14,7 @@
       "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.geojson?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_limit=500&_sort=%40id&_view=annotated",
       "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.html?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fnmdb-jung&_limit=500&_sort=%40id&_view=annotated"
     ],
-    "limit": 50
+    "limit": 500
   },
   "items": [
     {

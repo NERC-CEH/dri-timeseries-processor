@@ -1,0 +1,423 @@
+{
+  "meta": {
+    "@id": "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset?originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&sourceColumnName=SWC&sourceColumnName=G&measure.periodicity=PT30M&_view=timeseries&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&_sort=%40id&_limit=500",
+    "publisher": "UK Centre for Ecology & Hydrology",
+    "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "licenseName": "OGL 3",
+    "comment": "",
+    "version": "1.0.0",
+    "hasFormat": [
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.ttl?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=SWC&sourceColumnName=G",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.geojson?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=SWC&sourceColumnName=G",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.rdf?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=SWC&sourceColumnName=G",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.csv?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=SWC&sourceColumnName=G",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.html?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=SWC&sourceColumnName=G",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/dataset.json?_limit=500&_sort=%40id&_view=timeseries&measure.periodicity=PT30M&originatingSite=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&processingLevel=http%3A%2F%2Ffdri.ceh.ac.uk%2Fref%2Fcommon%2Fprocessing-level%2Fprocessed&sourceColumnName=SWC&sourceColumnName=G"
+    ],
+    "limit": 500
+  },
+  "items": [
+    {
+      "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g-shf_30min_processed",
+      "title": [
+        "Soil heat flux (Mean)"
+      ],
+      "@type": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesDataset"
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/default/def/OutputDataset"
+        }
+      ],
+      "identifier": [
+        "name_local|G",
+        "name_dt|G",
+        "id|UK-AMO"
+      ],
+      "processingLevel": {
+        "@id": "http://fdri.ceh.ac.uk/ref/common/processing-level/processed",
+        "prefLabel": [
+          "Processed"
+        ]
+      },
+      "methodology": {
+        "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-g-shf_30min-plan",
+        "@type": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesPlan"
+          }
+        ],
+        "rawConfiguration": "[\"ncuk-uk-amo-g-shf_30min-calc_mean_inputs\",\"ncuk-uk-amo-g-shf_30min-range\"]",
+        "hasPart": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-g-shf_30min-plan#step-0",
+            "index": 0,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-g-shf_30min-calc_mean_inputs"
+            }
+          },
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-g-shf_30min-plan#step-1",
+            "index": 1,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-g-shf_30min-range"
+            }
+          }
+        ]
+      },
+      "measure": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/measure/heatflux_soil-mean_prec-wm-2-pt30m-pt30m",
+          "variable": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/cop/heatflux_soil",
+            "prefLabel": [
+              "Soil heat flux"
+            ]
+          },
+          "hasUnit": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/unit/wm-2",
+            "prefLabel": [
+              "Wm-2"
+            ]
+          },
+          "aggregation": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/aggregation/mean",
+            "prefLabel": [
+              "Mean"
+            ]
+          },
+          "periodicity": "PT30M",
+          "resolution": "PT30M",
+          "valueTimeAnchor": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/time-anchor/prec",
+            "prefLabel": [
+              "Preceding period"
+            ]
+          }
+        }
+      ],
+      "distribution": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g-shf_30min_processed#distribution-0",
+          "format": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/format/application_vnd.apache.parquet",
+            "label": [
+              "Apache Parquet"
+            ]
+          },
+          "accessUrl": [
+            "s3://e2e-output/network=NCUK/collection=PROCESSED_30MIN/site=UK-AMO/"
+          ]
+        }
+      ],
+      "sourceColumnName": "G",
+      "sourceTimeColumnName": "TIMESTAMP",
+      "originatingSite": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/site/ncuk-uk-amo"
+        }
+      ],
+      "originatingProgramme": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/programme/ncuk"
+        }
+      ],
+      "dependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g_4_1_1-shf_30min_raw",
+          "label": [
+            "Soil heat flux (G_4_1_1)"
+          ],
+          "identifier": [
+            "name_dt|G_4_1_1",
+            "name_local|G_4_1_1_Avg",
+            "id|UK-AMO"
+          ]
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g_4_1_2-shf_30min_raw",
+          "label": [
+            "Soil heat flux (G_4_1_2)"
+          ],
+          "identifier": [
+            "name_local|G_4_1_2_Avg",
+            "id|UK-AMO",
+            "name_dt|G_4_1_2"
+          ]
+        }
+      ],
+      "directDependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g_4_1_1-shf_30min_raw",
+          "label": [
+            "Soil heat flux (G_4_1_1)"
+          ],
+          "identifier": [
+            "name_dt|G_4_1_1",
+            "name_local|G_4_1_1_Avg",
+            "id|UK-AMO"
+          ]
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g_4_1_2-shf_30min_raw",
+          "label": [
+            "Soil heat flux (G_4_1_2)"
+          ],
+          "identifier": [
+            "name_local|G_4_1_2_Avg",
+            "id|UK-AMO",
+            "name_dt|G_4_1_2"
+          ]
+        }
+      ],
+      "hasFlagColumn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g-shf_30min_processed#flag-column-2",
+          "columnName": "G_INFILL_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_infill_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g-shf_30min_processed#flag-column-0",
+          "columnName": "G_CORE_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-g-shf_30min_processed#flag-column-1",
+          "columnName": "G_QC_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc-vwcs_30min_processed",
+      "title": [
+        "Soil water content (Mean)"
+      ],
+      "@type": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesDataset"
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/default/def/OutputDataset"
+        }
+      ],
+      "identifier": [
+        "name_dt|SWC",
+        "name_local|SWC",
+        "id|UK-AMO"
+      ],
+      "processingLevel": {
+        "@id": "http://fdri.ceh.ac.uk/ref/common/processing-level/processed",
+        "prefLabel": [
+          "Processed"
+        ]
+      },
+      "methodology": {
+        "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-swc-vwcs_30min-plan",
+        "@type": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/vocab/metadata/TimeSeriesPlan"
+          }
+        ],
+        "rawConfiguration": "[\"ncuk-uk-amo-swc-vwcs_30min-calc_mean_inputs\",\"ncuk-uk-amo-swc-vwcs_30min-range\"]",
+        "hasPart": [
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-swc-vwcs_30min-plan#step-1",
+            "index": 1,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-swc-vwcs_30min-range"
+            }
+          },
+          {
+            "@id": "http://fdri.ceh.ac.uk/id/plan/ncuk-uk-amo-swc-vwcs_30min-plan#step-0",
+            "index": 0,
+            "configuration": {
+              "@id": "http://fdri.ceh.ac.uk/id/data-processing-configuration/ncuk-uk-amo-swc-vwcs_30min-calc_mean_inputs"
+            }
+          }
+        ]
+      },
+      "measure": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/ref/common/measure/vwc_soil-mean_prec-pct-pt30m-pt30m",
+          "variable": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/cop/vwc_soil",
+            "prefLabel": [
+              "Soil volumetric water content"
+            ]
+          },
+          "hasUnit": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/unit/pct",
+            "prefLabel": [
+              "%"
+            ]
+          },
+          "aggregation": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/aggregation/mean",
+            "prefLabel": [
+              "Mean"
+            ]
+          },
+          "periodicity": "PT30M",
+          "resolution": "PT30M",
+          "minValue": 0.0,
+          "maxValue": 100.0,
+          "valueTimeAnchor": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/time-anchor/prec",
+            "prefLabel": [
+              "Preceding period"
+            ]
+          }
+        }
+      ],
+      "distribution": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc-vwcs_30min_processed#distribution-0",
+          "format": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/format/application_vnd.apache.parquet",
+            "label": [
+              "Apache Parquet"
+            ]
+          },
+          "accessUrl": [
+            "s3://e2e-output/network=NCUK/collection=PROCESSED_30MIN/site=UK-AMO/"
+          ]
+        }
+      ],
+      "sourceColumnName": "SWC",
+      "sourceTimeColumnName": "TIMESTAMP",
+      "originatingSite": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/site/ncuk-uk-amo"
+        }
+      ],
+      "originatingProgramme": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/programme/ncuk"
+        }
+      ],
+      "dependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc_4_4_1-vwcs_30min_raw",
+          "label": [
+            "Soil water content (SWC_4_4_1)"
+          ],
+          "identifier": [
+            "name_local|SWC_4_4_1_Avg",
+            "name_dt|SWC_4_4_1",
+            "id|UK-AMO"
+          ]
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc_4_2_1-vwcs_30min_raw",
+          "label": [
+            "Soil water content (SWC_4_2_1)"
+          ],
+          "identifier": [
+            "name_local|SWC_4_2_1_Avg",
+            "id|UK-AMO",
+            "name_dt|SWC_4_2_1"
+          ]
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc_4_3_1-vwcs_30min_raw",
+          "label": [
+            "Soil water content (SWC_4_3_1)"
+          ],
+          "identifier": [
+            "name_dt|SWC_4_3_1",
+            "name_local|SWC_4_3_1_Avg",
+            "id|UK-AMO"
+          ]
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc_4_1_1-vwcs_30min_raw",
+          "label": [
+            "Soil water content (SWC_4_1_1)"
+          ],
+          "identifier": [
+            "name_local|SWC_4_1_1_Avg",
+            "name_dt|SWC_4_1_1",
+            "id|UK-AMO"
+          ]
+        }
+      ],
+      "directDependsOn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc_4_2_1-vwcs_30min_raw",
+          "label": [
+            "Soil water content (SWC_4_2_1)"
+          ],
+          "identifier": [
+            "name_local|SWC_4_2_1_Avg",
+            "id|UK-AMO",
+            "name_dt|SWC_4_2_1"
+          ]
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc_4_3_1-vwcs_30min_raw",
+          "label": [
+            "Soil water content (SWC_4_3_1)"
+          ],
+          "identifier": [
+            "name_dt|SWC_4_3_1",
+            "name_local|SWC_4_3_1_Avg",
+            "id|UK-AMO"
+          ]
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc_4_4_1-vwcs_30min_raw",
+          "label": [
+            "Soil water content (SWC_4_4_1)"
+          ],
+          "identifier": [
+            "name_local|SWC_4_4_1_Avg",
+            "name_dt|SWC_4_4_1",
+            "id|UK-AMO"
+          ]
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc_4_1_1-vwcs_30min_raw",
+          "label": [
+            "Soil water content (SWC_4_1_1)"
+          ],
+          "identifier": [
+            "name_local|SWC_4_1_1_Avg",
+            "name_dt|SWC_4_1_1",
+            "id|UK-AMO"
+          ]
+        }
+      ],
+      "hasFlagColumn": [
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc-vwcs_30min_processed#flag-column-0",
+          "columnName": "SWC_CORE_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/core_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc-vwcs_30min_processed#flag-column-2",
+          "columnName": "SWC_INFILL_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_infill_flag_scheme"
+          }
+        },
+        {
+          "@id": "http://fdri.ceh.ac.uk/id/dataset/ncuk-uk-amo-swc-vwcs_30min_processed#flag-column-1",
+          "columnName": "SWC_QC_FLAG",
+          "valueScheme": {
+            "@id": "http://fdri.ceh.ac.uk/ref/common/auch_quality_control_flag_scheme"
+          }
+        }
+      ]
+    }
+  ]
+}

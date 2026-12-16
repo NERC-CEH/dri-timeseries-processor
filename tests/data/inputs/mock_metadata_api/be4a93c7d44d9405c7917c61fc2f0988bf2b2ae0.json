@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "@id": "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site?_view=annotated&%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&_sort=%40id&_limit=500",
+    "publisher": "UK Centre for Ecology & Hydrology",
+    "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "licenseName": "OGL 3",
+    "comment": "",
+    "version": "1.0.0",
+    "hasFormat": [
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.rdf?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.geojson?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.html?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.json?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.csv?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&_limit=500&_sort=%40id&_view=annotated",
+      "https://dri-metadata-api.staging.dri.ceh.ac.uk/id/site.ttl?%40id=http%3A%2F%2Ffdri.ceh.ac.uk%2Fid%2Fsite%2Fncuk-uk-amo&_limit=500&_sort=%40id&_view=annotated"
+    ],
+    "limit": 500
+  },
+  "items": [
+    {
+      "@id": "http://fdri.ceh.ac.uk/id/site/ncuk-uk-amo",
+      "label": [
+        "Auchencorth Moss"
+      ],
+      "comment": [
+        "Auchencorth Moss Atmospheric Observatory is a long-term environmental monitoring and research site located on a low-lying ombrotrophic peatland approximately 17\u201320 km south-west of Edinburgh, Scotland. The relatively flat site has a complex hummock-and-hollow microtopography, extensive peatland fetch to the south, west and north, and predominantly south-westerly airflow. It supports long-term observations of regional background air quality, atmospheric composition, meteorology, greenhouse-gas exchange and peatland ecosystem processes."
+      ],
+      "easting": 322160.0,
+      "northing": 656144.0,
+      "lat": 55.7923,
+      "long": -3.243,
+      "altitude": 120.0,
+      "identifier": [
+        "UK-AMO"
+      ]
+    }
+  ]
+}
