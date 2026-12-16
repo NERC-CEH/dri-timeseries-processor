@@ -88,7 +88,7 @@ class TimeSeriesProcessor:
         try:
             with self.metrics.time_pipeline.time():
                 if not self.graph.datasets:
-                    logger.error("No datasets found in dependency graph.")
+                    logger.warning("No datasets found in dependency graph.")
                 else:
                     # Load data for all 'load' containers
                     self._batch_load()

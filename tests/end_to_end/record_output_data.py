@@ -163,7 +163,7 @@ def record_selected_test_cases(test_cases: list[dict], expected_output_dir: Path
 
                 result = pl.read_parquet(contents)
                 expected_path = expected_output_dir / key
-                time_column = "timestamp" if test_case["network"] == "nmdb" else "time"
+                time_column = {"nmdb": "timestamp", "ncuk": "TIMESTAMP"}.get(test_case["network"], "time")
                 if expected_path.exists():
                     result = merge_dataframes(pl.read_parquet(expected_path), result, time_column)
 
