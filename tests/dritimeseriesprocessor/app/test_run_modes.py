@@ -327,10 +327,14 @@ class TestProcessingRun:
 class TestStandardRunPlan:
     @staticmethod
     def _plan(
-        selection: list[Selection], start: datetime, end: datetime, sites: list[SiteMetadata] | None = None
+        selection: list[Selection],
+        start: datetime,
+        end: datetime,
+        sites: list[SiteMetadata] | None = None,
+        whole_range: bool = False,
     ) -> tuple[MagicMock, list[Chunk]]:
         """Plan a standard run against the given site metadata, and return the site lookup used and the chunks."""
-        run = StandardRun(CONFIG, selection, start, end)
+        run = StandardRun(CONFIG, selection, start, end, whole_range)
         fetch_sites = fake_fetch_sites(sites or [])
         run.fetch_sites = fetch_sites
         return fetch_sites, run.plan()
@@ -393,6 +397,20 @@ class TestStandardRunPlan:
             (datetime(2024, 1, 1), datetime(2024, 2, 1)),
         ]
         assert [chunk.job_name_suffix for chunk in chunks] == ["2022", "2023", "2024"]
+
+    def test_long_range_is_one_chunk_with_whole_range(self) -> None:
+        """Tests that with whole_range on, a range longer than a year is one chunk with no year suffix."""
+        selection: list[Selection] = [DimensionSelection(network="cosmos")]
+
+        _, chunks = self._plan(
+            selection,
+            datetime(2022, 6, 1),
+            datetime(2024, 2, 1),
+            [make_site("cosmos-alic1", datetime(2000, 1, 1))],
+            whole_range=True,
+        )
+
+        assert chunks == [Chunk(selection, datetime(2022, 6, 1), datetime(2024, 2, 1), str(selection[0]), None)]
 
     def test_years_before_the_site_opened_are_not_planned(self) -> None:
         """Tests that a long range starting years before the site opened starts on the day the site opened."""
@@ -607,10 +625,10 @@ class TestClampStartToSites:
 class TestHistoricRunPlan:
     @staticmethod
     def _plan(
-        sites: list[SiteMetadata], selection: HistoricSelection | None = None
+        sites: list[SiteMetadata], selection: HistoricSelection | None = None, whole_range: bool = False
     ) -> tuple[list[Chunk], list[str], MagicMock]:
         """Plan a historic run against the given site metadata, and return the chunks, failures and site lookup."""
-        run = HistoricRun(CONFIG, selection or HistoricSelection(network="cosmos"))
+        run = HistoricRun(CONFIG, selection or HistoricSelection(network="cosmos"), whole_range)
         fetch_sites = fake_fetch_sites(sites)
         run.fetch_sites = fetch_sites
         return run.plan(), run.failures, fetch_sites
@@ -638,6 +656,21 @@ class TestHistoricRunPlan:
         assert [(chunk.selection, chunk.label, chunk.job_name_suffix) for chunk in chunks] == [
             (site_selection, "cosmos-alic1", "2023"),
             (site_selection, "cosmos-alic1", "2024"),
+        ]
+
+    def test_each_site_is_one_chunk_with_whole_range(self) -> None:
+        """Tests that with whole_range on, each site gets one chunk over its operating dates, with no year suffix."""
+        chunks, _, _ = self._plan(
+            [
+                make_site("cosmos-alic1", datetime(2020, 1, 1), datetime(2021, 5, 1)),
+                make_site("cosmos-bunny", datetime(2022, 7, 1)),
+            ],
+            whole_range=True,
+        )
+
+        assert [(chunk.label, chunk.start_date, chunk.end_date, chunk.job_name_suffix) for chunk in chunks] == [
+            ("cosmos-alic1", datetime(2020, 1, 1), datetime(2021, 5, 1), None),
+            ("cosmos-bunny", datetime(2022, 7, 1), datetime(2024, 3, 10), None),
         ]
 
     def test_closed_site_stops_at_its_end_date(self) -> None:

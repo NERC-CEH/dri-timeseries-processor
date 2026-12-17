@@ -48,6 +48,7 @@ python -m dritimeseriesprocessor from-selection
   --network NETWORK
   [--lookback DURATION | --start-date YYYY-MM-DD]
   [--end-date YYYY-MM-DD]
+  [--whole-range]
   --selection SITE VARIABLE PERIODICITY
   [--selection SITE2 VARIABLE2 PERIODICITY2 ...]
 ```
@@ -86,6 +87,7 @@ python -m dritimeseriesprocessor from-cross-product
   --network NETWORK
   [--lookback DURATION | --start-date YYYY-MM-DD]
   [--end-date YYYY-MM-DD]
+  [--whole-range]
   [--sites SITE1 SITE2 ...]
   [--variables VAR1 VAR2 ...]
   [--periodicities PER1 PER2 ...]
@@ -141,6 +143,7 @@ This mode does not require `--network` because the dataset ID is self-contained.
 python -m dritimeseriesprocessor from-datasets
   [--lookback DURATION | --start-date YYYY-MM-DD]
   [--end-date YYYY-MM-DD]
+  [--whole-range]
   --datasets DATASET_ID [DATASET_ID2 ...]
 ```
 
@@ -225,8 +228,9 @@ Processes everything for a network's sites over each site's full operating dates
 
 For each site, processing runs from the site's start date in the metadata to its end date (or today, if the site is
 still open). The range is processed one calendar year at a time, oldest first, so years before a site opened are never
-attempted. A failed year or site does not stop the rest of the run; all failures are reported at the end and the exit
-code is non-zero.
+attempted. With `--whole-range`, each site's range is processed as one chunk instead (see
+[Whole Range](#whole-range)). A failed year or site does not stop the rest of the run; all failures are reported at the
+end and the exit code is non-zero.
 
 There are no `--variables`, `--periodicities`, `--start-date`, `--end-date` or `--lookback` options. A site with no
 start date in the metadata is skipped and reported as a failure.
@@ -237,6 +241,7 @@ start date in the metadata is skipped and reported as a failure.
 python -m dritimeseriesprocessor historic
   --network NETWORK
   [--sites SITE [SITE ...]]
+  [--whole-range]
 ```
 
 By default, all sites for the network are processed. Pass `--sites` to limit the run to specific sites - any listed
@@ -351,6 +356,19 @@ Optional. Defaults to today:
 Date ranges longer than a year are processed one calendar year at a time, and for selections made by site the start
 date is moved forward to when the first selected site opened. See
 [Date range and yearly chunks](architecture.md#date-range-and-yearly-chunks).
+
+### Whole Range
+
+Optional, for `from-selection`, `from-cross-product`, `from-datasets` and `historic`. Processes the whole date range as
+one chunk instead of one calendar year at a time. In `historic` mode, each site's full operating dates are one chunk:
+
+```bash
+--whole-range
+```
+
+Use it when processing needs to see the full record at once, e.g. NRFA checks that work on water years, which cross
+two calendar years. The whole range is loaded into memory together, so it is meant for small records such as daily
+data, not long runs of sub-daily data.
 
 ## Error Handling
 

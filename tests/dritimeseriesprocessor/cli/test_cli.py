@@ -211,6 +211,36 @@ class TestParseArgs:
             parse_args(["--network", "a_network", "--end-date", end_date_wrong])
 
 
+STANDARD_MODE_ARGS = [
+    ["from-selection", "--network", "a_network", "--selection", "SITE1", "TA", "P1D"],
+    ["from-cross-product", "--network", "a_network"],
+    ["from-datasets", "--datasets", "ds-1"],
+]
+
+
+class TestWholeRange:
+    @pytest.mark.parametrize("mode_args", STANDARD_MODE_ARGS)
+    def test_whole_range_flag_is_set_on_the_run_config(self, mode_args: list[str]) -> None:
+        """Tests that --whole-range sets whole_range on the run config of each date-range mode."""
+        assert parse_standard_args([*mode_args, "--whole-range"]).whole_range is True
+
+    @pytest.mark.parametrize("mode_args", STANDARD_MODE_ARGS)
+    def test_whole_range_defaults_to_off(self, mode_args: list[str]) -> None:
+        """Tests that whole_range is off when --whole-range is not given, so ranges are split into years as before."""
+        assert parse_standard_args(mode_args).whole_range is False
+
+    def test_whole_range_flag_is_set_on_the_historic_run_config(self) -> None:
+        """Tests that --whole-range sets whole_range on the historic run config."""
+        run_config = parse_args(["historic", "--network", "a_network", "--whole-range"])
+
+        assert run_config == HistoricRunConfig(HistoricSelection(network="a_network", sites=None), whole_range=True)
+
+    def test_whole_range_is_refused_by_list_sites(self) -> None:
+        """Tests that list-sites mode refuses --whole-range, as it does not process anything."""
+        with pytest.raises(SystemExit):
+            parse_args(["list-sites", "--network", "a_network", "--whole-range"])
+
+
 class TestFromDatasetsMode:
     def test_single_dataset_id_produces_dataset_id_selection(self) -> None:
         """Tests that a single dataset ID is parsed into a DatasetIdSelection."""
